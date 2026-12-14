@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<title>スロット勇者</title>
+<meta name="description" content="あなたは何回目の人生で魔王を倒せる？ スロットで育てて、リールで戦う。転生をくり返して魔王を目指す、スマホで遊べるドット絵RPGスロット。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="スロット勇者">
+<meta property="og:title" content="スロット勇者">
+<meta property="og:description" content="あなたは何回目の人生で魔王を倒せる？ スロットで育てて、リールで戦う。転生をくり返して魔王を目指す、スマホで遊べるドット絵RPGスロット。">
+<meta property="og:image" content="ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="スロット勇者">
+<meta name="twitter:description" content="あなたは何回目の人生で魔王を倒せる？ スロットで育てて、リールで戦う。転生をくり返して魔王を目指す、スマホで遊べるドット絵RPGスロット。">
+<meta name="twitter:image" content="ogp.png">
+<meta name="claude:search" content="「あなたは何回目の人生で魔王を倒せる？」がテーマの、スマートフォン向けドット絵RPGスロットゲーム。スロットを回してステータスを育て、職業ごとのリールを止めてモンスターと戦い、転職チャンスや転生を重ねて魔王を目指す。黒地に白枠のウィンドウを使ったレトロRPG風の画面。育成スロット、パチスロ風バトル、ローグライト。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dotgothic16@5/index.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;color:#fff;
+  font-family:'DotGothic16','Hiragino Kaku Gothic ProN','Noto Sans JP',monospace;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+#app{position:absolute;width:360px;height:720px;transform-origin:0 0;overflow:hidden;background:#000}
+.scr{position:absolute;inset:0;display:none}
+.scr.on{display:block}
+.abs{position:absolute}
+img{image-rendering:pixelated;-webkit-user-drag:none;pointer-events:none}
+.win{position:absolute;background:#000;border:3px solid #fff;border-radius:6px;box-shadow:0 0 0 2px #000}
+.btn{font:inherit;color:#fff;background:#000;border:3px solid #fff;border-radius:6px;padding:8px 12px;
+  font-size:18px;cursor:pointer;line-height:1.2}
+.btn:active,.btn.press{background:#fff;color:#000}
+.btn:disabled{opacity:.35}
+.btn.big{font-size:22px;padding:12px 10px;width:220px}
+.row2{display:flex;gap:10px;justify-content:center}
+.rb{background:linear-gradient(90deg,#ff5a5a,#ffd23a,#45e06a,#4aa8ff,#b26bff,#ff5a5a);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;animation:rbmove 1.2s linear infinite}
+@keyframes rbmove{to{background-position:300% 0}}
+.rbborder{border-image:linear-gradient(90deg,#ff5a5a,#ffd23a,#45e06a,#4aa8ff,#b26bff) 1;animation:hue 1s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.c0{color:#fff}.c1{color:#4aa8ff}.c2{color:#45e06a}.c3{color:#ff4a4a}.c4{color:#ffd23a}
+
+/* --- 共通トップバー --- */
+.topbar{position:absolute;left:8px;right:8px;top:6px;height:36px;display:flex;gap:6px}
+.topbar .win{position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;padding:0 6px;white-space:nowrap}
+.topbar .life{flex:0 0 92px}
+.menubtn{flex:0 0 44px;padding:0;font-size:20px}
+
+/* --- タイトル --- */
+#title .logo{position:absolute;top:58px;width:100%;text-align:center}
+#title .logo .l1{font-size:52px;letter-spacing:2px;color:#fff;text-shadow:3px 3px 0 #555,0 0 18px rgba(255,255,255,.35)}
+#title .logo .l2{font-size:18px;color:#ffd23a;margin-top:10px;letter-spacing:1px;line-height:1.45}
+#title .hero{position:absolute;left:90px;top:196px;width:180px;height:180px;filter:drop-shadow(0 0 14px rgba(255,255,255,.35))}
+#title .menu{position:absolute;top:400px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+#title .rec{position:absolute;bottom:42px;width:100%;text-align:center;font-size:14px;color:#bbb}
+#title .ver{position:absolute;bottom:14px;width:100%;text-align:center;font-size:12px;color:#777}
+#title .tapstart{position:absolute;top:560px;width:100%;text-align:center;font-size:18px;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* --- 成長パート --- */
+.bgview{position:absolute;left:8px;top:48px;width:344px;height:172px;border:3px solid #fff;border-radius:6px;
+  background-size:cover;background-position:center;image-rendering:pixelated;overflow:hidden}
+.bgview .tag{position:absolute;background:rgba(0,0,0,.85);border:2px solid #fff;border-radius:4px;padding:3px 8px;font-size:14px}
+.bgview .job{left:6px;bottom:6px;z-index:2}
+.bgview .spins{right:6px;bottom:6px;font-size:16px;z-index:2}
+.bgview .trs{position:absolute;right:6px;top:40px;display:flex;gap:2px;z-index:2}
+.bgview .trs img{width:26px;height:26px;background:rgba(0,0,0,.7);border-radius:3px}
+.bgview .fever{left:6px;top:40px;display:none;font-size:13px;z-index:2}
+.bgview.feverOn{border-color:#ffd23a;box-shadow:0 0 14px #ffd23a}
+.bgview.feverOn .fever{display:block}
+.statwin{left:8px;top:228px;width:344px;height:262px;padding:6px 10px}
+.srow{display:grid;grid-template-columns:72px 1fr 100px;align-items:center;height:40px;font-size:19px}
+.srow .val{text-align:right;padding-right:12px;font-size:21px}
+.reel{position:relative;height:32px;border:2px solid #888;border-radius:4px;overflow:hidden;background:#111;text-align:center}
+.reel .strip{position:absolute;left:0;right:0;top:0}
+.reel .strip div{height:28px;line-height:28px;font-size:20px}
+.reel.spin .strip{animation:numspin .14s linear infinite}
+.reel.slow .strip{animation-duration:.3s}
+@keyframes numspin{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.reel.land .strip{animation:land .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{from{transform:translateY(-24px)}to{transform:translateY(0)}}
+.reel.hot{border-color:#ff4a4a;animation:hotpulse .25s ease-in-out infinite alternate}
+.reel.hot4{border-color:#ffd23a}
+.reel.hot5{animation:hotpulse .25s ease-in-out infinite alternate,hue .6s linear infinite}
+@keyframes hotpulse{from{box-shadow:0 0 2px currentColor}to{box-shadow:0 0 12px #fff}}
+.reel.flash{animation:rflash .5s ease-out}
+@keyframes rflash{0%{background:#fff}100%{background:#111}}
+.srow .val.up{animation:valup .4s ease-out}
+@keyframes valup{0%{transform:scale(1.35);color:#ffd23a}100%{transform:scale(1)}}
+.hint{position:absolute;left:0;right:0;top:494px;height:22px;text-align:center;font-size:15px;color:#ccc}
+.spinbtn{position:absolute;left:82px;top:518px;width:196px;height:196px;border-radius:50%;border:6px solid #fff;
+  background:radial-gradient(circle at 50% 40%,#222,#000 70%);color:#fff;font:inherit;font-size:40px;letter-spacing:2px;
+  box-shadow:0 0 0 3px #000,0 0 22px rgba(255,255,255,.35);cursor:pointer}
+.spinbtn:active{transform:scale(.96);background:#fff;color:#000}
+.spinbtn:disabled{opacity:.4;box-shadow:none}
+.spinbtn.fever{border-color:#ffd23a;box-shadow:0 0 0 3px #000,0 0 26px #ffd23a;font-size:30px}
+.spinbtn.fever span{display:block}
+
+/* --- バトル --- */
+.field{position:absolute;left:8px;top:48px;width:344px;height:236px;border:3px solid #fff;border-radius:6px;overflow:hidden}
+.field .fbg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.55)}
+.field .enemy{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);transition:opacity .6s}
+.field .enemy.hit{animation:ehit .35s}
+@keyframes ehit{0%,100%{transform:translateX(-50%)}20%{transform:translateX(-56%);filter:brightness(3)}40%{transform:translateX(-44%)}60%{transform:translateX(-53%);filter:brightness(3)}}
+.field .enemy.die{animation:edie .9s forwards}
+@keyframes edie{0%{filter:brightness(3)}100%{opacity:0;filter:brightness(3) blur(2px);transform:translateX(-50%) scaleY(.2)}}
+.ehud{position:absolute;left:8px;right:8px;top:6px;font-size:14px;display:flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,.75);border:2px solid #fff;border-radius:4px;padding:3px 6px}
+.bar{flex:1;height:10px;border:2px solid #fff;background:#300;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#ff4a4a;transition:width .35s}
+.bar.p i{background:#45e06a}
+.bar.p.low i{background:#ffd23a}
+.dmgpop{position:absolute;font-size:28px;color:#fff;text-shadow:2px 2px 0 #000,-2px -2px 0 #000;animation:pop 1s ease-out forwards;pointer-events:none;z-index:5}
+.dmgpop.crit{color:#ffd23a;font-size:34px}
+.dmgpop.heal{color:#45e06a}
+@keyframes pop{0%{transform:translateY(0) scale(.6);opacity:0}15%{transform:translateY(-14px) scale(1.2);opacity:1}100%{transform:translateY(-46px);opacity:0}}
+.pwin{left:8px;top:290px;width:344px;height:46px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:16px}
+.pwin img{width:38px;height:38px}
+.pwin .nums{width:96px;text-align:right}
+.msgwin{left:8px;top:342px;width:344px;height:98px;padding:8px 12px;font-size:17px;line-height:1.45;white-space:pre-wrap}
+.msgwin .more{position:absolute;right:10px;bottom:4px;animation:blink .8s steps(2) infinite;display:none}
+.reelwin{left:8px;top:446px;width:344px;height:166px;display:flex;justify-content:space-around;align-items:center;padding:0 4px}
+.breel{position:relative;width:100px;height:150px;overflow:hidden;background:#0b0b10;border:2px solid #777;border-radius:4px}
+.breel .strip{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.breel .sym{height:50px;display:flex;align-items:center;justify-content:center}
+.breel .sym img{width:44px;height:44px}
+.breel .sym img.tilt{transform:rotate(-30deg)}
+.breel::before,.breel::after{content:'';position:absolute;left:0;right:0;height:50px;background:rgba(0,0,0,.55);z-index:2;pointer-events:none}
+.breel::before{top:0}.breel::after{bottom:0}
+.breel .line{position:absolute;left:0;right:0;top:49px;height:52px;border-top:2px solid #fff;border-bottom:2px solid #fff;z-index:3;pointer-events:none}
+.breel.stopped .line{border-color:#ffd23a}
+.breel.triple{animation:tripflash .3s 4 alternate}
+@keyframes tripflash{to{box-shadow:0 0 18px #ffd23a;border-color:#ffd23a}}
+.stops{position:absolute;left:8px;top:618px;width:344px;height:58px;display:flex;justify-content:space-around;padding:0 4px}
+.stopbtn{width:100px;height:58px;font:inherit;font-size:20px;color:#000;background:#fff;border:3px solid #fff;border-radius:8px;
+  box-shadow:0 5px 0 #888;cursor:pointer}
+.stopbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #888}
+.stopbtn:disabled{background:#333;color:#777;border-color:#555;box-shadow:0 5px 0 #222}
+.bbar{position:absolute;left:8px;right:8px;top:684px;height:30px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.toggle{font:inherit;font-size:14px;color:#fff;background:#000;border:2px solid #fff;border-radius:4px;padding:3px 10px}
+.toggle.on{background:#fff;color:#000}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-2px)}}
+.redflash{position:absolute;inset:0;background:#f00;opacity:0;pointer-events:none;z-index:40}
+.redflash.go{animation:rf .35s}
+@keyframes rf{0%{opacity:.45}100%{opacity:0}}
+
+/* --- 転職チャンス --- */
+#cz{background:radial-gradient(circle at 50% 36%,rgba(255,255,255,.22),rgba(255,255,255,.05) 38%,#000 70%)}
+#cz .ttl{position:absolute;top:34px;width:100%;text-align:center;font-size:34px;letter-spacing:3px}
+#cz .sub{position:absolute;top:84px;width:100%;text-align:center;font-size:16px;color:#ddd}
+#cz .pwrap{position:absolute;left:60px;top:116px;width:240px;height:240px;
+  filter:drop-shadow(0 0 16px rgba(255,255,255,.55)) drop-shadow(0 0 4px rgba(255,255,255,.6))}
+#cz .pwrap img{width:240px;height:240px}
+#cz .pwrap.flash img{animation:wflash .16s steps(1) infinite}
+#cz .pwrap.flash.fast img{animation-duration:.07s}
+@keyframes wflash{50%{filter:brightness(0) invert(1)}}
+#cz .jobline{position:absolute;top:368px;width:100%;text-align:center;font-size:22px}
+#cz .msgwin{top:410px;height:110px}
+#cz .act{position:absolute;top:560px;width:100%;display:flex;justify-content:center}
+.bigtxt{position:absolute;left:0;right:0;text-align:center;font-size:44px;z-index:30;pointer-events:none}
+.bigtxt.pop{animation:bigpop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bigpop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.whiteout{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50;transition:opacity .25s}
+.blackout{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:50;transition:opacity 1s}
+
+/* --- 転生 --- */
+#rebirth .gwrap{position:absolute;left:80px;top:24px;width:200px;height:200px;
+  filter:drop-shadow(0 0 18px rgba(255,255,255,.6)) drop-shadow(0 0 4px rgba(255,255,255,.7))}
+#rebirth .gwrap img{width:200px;height:200px}
+#rebirth .msgwin{top:232px;height:118px}
+#rebirth .inh{left:8px;top:358px;width:344px;height:226px;padding:8px 14px;font-size:16px}
+#rebirth .inh .r{display:grid;grid-template-columns:70px 1fr;height:25px;align-items:center}
+#rebirth .inh .tr{margin-top:6px;font-size:14px;color:#ddd;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#rebirth .inh .tr img{width:22px;height:22px}
+#rebirth .q{position:absolute;top:596px;width:100%;text-align:center;font-size:18px}
+#rebirth .act{position:absolute;top:632px;width:100%}
+#rebirth .act .btn{width:130px}
+
+/* --- エンディング --- */
+#ending .ttl{position:absolute;top:28px;width:100%;text-align:center;font-size:32px}
+#ending .pwrap{position:absolute;left:105px;top:72px;width:150px;height:150px;filter:drop-shadow(0 0 18px rgba(255,210,58,.6))}
+#ending .pwrap img{width:150px;height:150px}
+#ending .msgwin{top:228px;height:336px;padding:10px 14px;font-size:15px;line-height:1.35;white-space:normal;overflow:hidden}
+#ending .hd{text-align:center;font-size:19px;margin-bottom:6px}
+#ending .lb{color:#ffd23a;font-size:14px;margin:8px 0 3px}
+#ending .g3{display:grid;grid-template-columns:repeat(3,auto 1fr);column-gap:6px;row-gap:2px;font-size:15px}
+#ending .g3 b{font-weight:normal;text-align:right;padding-right:8px}
+#ending .trs{display:flex;gap:4px;flex-wrap:wrap}
+#ending .trs img{width:28px;height:28px;background:#111;border:1px solid #555;border-radius:3px}
+#ending .thanks{position:absolute;top:578px;width:100%;text-align:center;font-size:13px;color:#aaa}
+#ending .act{position:absolute;top:610px;width:100%}
+#ending .act .btn{font-size:17px;padding:10px 12px}
+
+/* --- カットイン --- */
+#cutin{position:absolute;inset:0;z-index:60;display:none;background:rgba(0,0,0,.6)}
+#cutin.on{display:block}
+#cutin .band{position:absolute;left:-40px;right:-40px;top:200px;height:230px;transform:skewY(-8deg);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 6px,transparent 6px 22px),#a01010;
+  border-top:4px solid #fff;border-bottom:4px solid #fff;animation:bandin .25s ease-out}
+#cutin.t4 .band{background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 6px,transparent 6px 22px),#a07800}
+#cutin.t5 .band{background:linear-gradient(90deg,#ff5a5a,#ffd23a,#45e06a,#4aa8ff,#b26bff,#ff5a5a);background-size:200% 100%;animation:bandin .25s ease-out,rbmove .8s linear infinite}
+@keyframes bandin{from{transform:skewY(-8deg) scaleY(0)}to{transform:skewY(-8deg) scaleY(1)}}
+#cutin .chara{position:absolute;right:-10px;top:150px;width:270px;height:270px;animation:charain .35s ease-out;
+  filter:drop-shadow(4px 4px 0 #000)}
+#cutin.t5 .chara{filter:drop-shadow(0 0 14px #fff)}
+@keyframes charain{from{transform:translateX(220px)}to{transform:translateX(0)}}
+#cutin .say{left:12px;right:12px;top:470px;height:96px;padding:10px 14px;font-size:22px;line-height:1.4}
+#cutin .say .nm{font-size:15px;color:#ccc}
+
+/* --- ロングフリーズ --- */
+#freeze{position:absolute;inset:0;z-index:70;background:#000;display:none}
+#freeze.on{display:block}
+#freeze .center{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+#freeze .t{display:inline-block;font-size:84px;line-height:1.1;opacity:0;white-space:nowrap}
+#freeze .t.show{opacity:1;animation:bigpop .7s cubic-bezier(.3,1.6,.5,1)}
+#freeze .sub{margin-top:14px;font-size:20px;color:#ffd23a;min-height:26px;opacity:0;transition:opacity .4s}
+#freeze .sub.show{opacity:1}
+#freeze.goldbg{background:radial-gradient(circle at 50% 50%,#4a3600 0%,#000 60%)}
+
+/* --- バナー（中央メッセージ） --- */
+#banner{position:absolute;left:0;right:0;top:300px;z-index:55;display:none;text-align:center}
+#banner.on{display:block;animation:bigpop .35s cubic-bezier(.3,1.6,.5,1)}
+#banner .inner{display:inline-block;background:#000;border:3px solid #fff;border-radius:6px;padding:12px 20px;font-size:26px}
+
+/* --- 中断メニュー / ダイアログ / 調整 --- */
+.ov{position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.75);display:none}
+.ov.on{display:block}
+#menu .win{left:30px;right:30px;top:90px;padding:16px;display:flex;flex-direction:column;gap:10px}
+#menu .stat{font-size:14px;line-height:1.55;border:2px solid #666;border-radius:4px;padding:6px 10px}
+#menu .btn{width:100%}
+#dialog .win{left:24px;right:24px;top:240px;padding:18px;text-align:center}
+#dialog .t{font-size:18px;line-height:1.5;margin-bottom:16px;white-space:pre-wrap}
+#dialog .btn{min-width:110px}
+#adjust{background:#000}
+#adjust .hd{position:absolute;left:0;right:0;top:0;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;border-bottom:2px solid #fff}
+#adjust .tabs{position:absolute;left:6px;right:6px;top:50px;display:flex;gap:4px}
+#adjust .tabs .toggle{flex:1;font-size:15px;padding:6px 0}
+#adjust .body{position:absolute;left:0;right:0;top:92px;bottom:62px;overflow-y:auto;padding:4px 12px 20px;-webkit-overflow-scrolling:touch;user-select:text;-webkit-user-select:text}
+#adjust .foot{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;gap:6px;justify-content:center;align-items:center;border-top:2px solid #fff;background:#000}
+#adjust .foot .btn{font-size:15px;padding:8px 8px}
+#adjust h3{font-weight:normal;font-size:16px;color:#ffd23a;margin:14px 0 4px;border-bottom:1px solid #555;padding-bottom:2px}
+#adjust .note{font-size:12px;color:#aaa;line-height:1.5;margin:2px 0 4px}
+#adjust .f{display:flex;align-items:center;justify-content:space-between;height:38px;font-size:15px;gap:8px}
+#adjust .f label{flex:1}
+#adjust input[type=number],#adjust select,#adjust textarea{font:inherit;font-size:16px;color:#fff;background:#111;border:2px solid #aaa;border-radius:4px;padding:3px 6px}
+#adjust input[type=number]{width:104px;text-align:right}
+#adjust textarea{width:100%;height:70px;font-size:12px}
+#adjust .grid6{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+#adjust .chk{display:flex;align-items:center;gap:8px;height:34px;font-size:15px}
+#adjust .chk input{width:22px;height:22px}
+#adjust table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+#adjust td,#adjust th{border:1px solid #555;padding:4px;text-align:center;font-weight:normal}
+#adjust .simbtn{width:100%;margin-top:8px;font-size:16px}
+#rotate{position:fixed;inset:0;display:none}
+
+#dialog{z-index:95}
+#adjust .grid6 .f label{white-space:nowrap;font-size:14px}
+#adjust .grid6 input[type=number]{width:72px}
+.bigtxt{text-shadow:0 0 6px #000,3px 3px 0 #000}
+#freeze .t.gold{color:#ffd23a;font-size:84px;line-height:1.1;white-space:normal;text-shadow:0 0 18px #ffae00,0 0 40px #ff8a00,4px 4px 0 #6a3a00}
+.bigshake{animation:bigshake .5s}
+@keyframes bigshake{0%,100%{transform:translate(0,0)}15%{transform:translate(-12px,8px)}30%{transform:translate(11px,-9px)}45%{transform:translate(-9px,6px)}60%{transform:translate(8px,-5px)}75%{transform:translate(-5px,3px)}}
+
+/* --- 魔王の本気 --- */
+.purpleflash{position:absolute;inset:0;background:#b040ff;opacity:0;pointer-events:none;z-index:41;mix-blend-mode:screen}
+.purpleflash.go{animation:pf .38s ease-out}
+@keyframes pf{0%{opacity:.85}100%{opacity:0}}
+#ragecut{position:absolute;inset:0;z-index:62;display:none;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 60%,#5a1890 0%,#2a0848 45%,#0c0018 100%)}
+#ragecut.on{display:block;animation:rcin .3s ease-out}
+#ragecut.out{animation:rcout .28s ease-in forwards}
+@keyframes rcin{0%{filter:brightness(4) saturate(0)}100%{filter:none}}
+@keyframes rcout{to{opacity:0;transform:scale(1.15)}}
+#ragecut::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 62%,rgba(190,90,255,.14) 0 6deg,transparent 6deg 18deg);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#ragecut .dk{position:absolute;left:10px;top:130px;width:340px;height:340px;
+  filter:drop-shadow(0 0 10px #c060ff) drop-shadow(0 0 26px #8020d0);animation:dkin .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes dkin{0%{transform:translateY(160px) scale(.6);opacity:0;filter:brightness(0) drop-shadow(0 0 30px #c060ff)}60%{opacity:1}100%{transform:none}}
+#ragecut .flames,#ragecut .flames2{position:absolute;left:-10px;right:-10px;bottom:150px;height:260px;pointer-events:none}
+#ragecut .flames2{bottom:230px;opacity:.55;filter:blur(1px)}
+#ragecut .flames i,#ragecut .flames2 i{position:absolute;bottom:0;border-radius:50% 50% 35% 35% / 70% 70% 30% 30%;
+  background:radial-gradient(ellipse at 50% 85%,#ffd0ff 0%,#d070ff 22%,#8a20e0 55%,rgba(60,0,110,0) 75%);
+  transform-origin:50% 100%;animation:flame .7s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes flame{0%{transform:scaleY(.8) scaleX(1.05) skewX(-4deg);opacity:.75}100%{transform:scaleY(1.15) scaleX(.9) skewX(5deg);opacity:1}}
+#ragecut .telop{position:absolute;left:0;right:0;bottom:60px;min-height:84px;background:rgba(0,0,0,.85);
+  border-top:3px solid #ff2a2a;border-bottom:3px solid #ff2a2a;display:flex;align-items:center;justify-content:center;padding:10px 12px}
+#ragecut .telop span{color:#ff2a2a;font-size:26px;letter-spacing:1px;text-shadow:0 0 8px #ff0000,2px 2px 0 #000}
+.field.rage .fbg{filter:brightness(.35) saturate(.5) sepia(.3)}
+.field.rage::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(160,40,255,.45),transparent 45%);animation:ragepulse 1.2s ease-in-out infinite alternate}
+@keyframes ragepulse{from{opacity:.5}to{opacity:1}}
+.field.rage .enemy{filter:drop-shadow(0 0 8px #b040ff)}
+.ragetag{color:#ff3a3a;border:1px solid #ff3a3a;border-radius:3px;padding:0 4px;font-size:12px}
+
+/* --- 天才 --- */
+.gold{color:#ffd23a;text-shadow:0 0 6px #ffae00}
+.geniusbadge{position:absolute;right:14px;top:-12px;background:#000;border:2px solid #ffd23a;border-radius:4px;padding:0 8px;
+  font-size:15px;color:#ffd23a;text-shadow:0 0 6px #ffae00;box-shadow:0 0 10px rgba(255,200,0,.6);display:none;z-index:2}
+.statwin.genius{border-color:#ffd23a;box-shadow:0 0 0 2px #000,0 0 12px rgba(255,200,0,.45)}
+.statwin.genius .geniusbadge{display:block}
+.geniusbadge.pop{animation:bigpop .6s cubic-bezier(.3,1.6,.5,1)}
+/* 転生画面のたからものは アイコンだけ */
+#rebirth .inh .tr img{width:26px;height:26px;background:#111;border:1px solid #555;border-radius:3px}
+
+.field.rage .enemy{width:196px!important;height:196px!important;bottom:2px}
+
+/* --- きけんダイアログ（赤文字＋デンジャーマーク） --- */
+#dialog .dlgH{display:none}
+#dialog.danger .win{top:170px;border-color:#ff3b3b;box-shadow:0 0 0 2px #000,0 0 16px #ff3b3b;animation:dangerglow .8s steps(2) infinite alternate}
+#dialog.danger .dlgH{display:flex;align-items:center;justify-content:center;gap:12px;color:#ff3b3b;font-size:30px;line-height:1;margin-bottom:12px;text-shadow:0 0 8px #ff3b3b}
+#dialog.danger .dlgH svg{width:36px;height:36px;image-rendering:pixelated;animation:dangerblink .8s steps(1) infinite}
+#dialog.danger .t{color:#ff3b3b;font-size:17px;line-height:1.6;text-shadow:0 0 6px rgba(255,59,59,.5)}
+#dialog.danger .row2{flex-direction:row-reverse}
+#dialog.danger .btn{white-space:nowrap;font-size:16px;min-width:90px;padding:8px 10px}
+#dialog.danger #dlgYes{color:#ff3b3b;border-color:#ff3b3b}
+#dialog.danger #dlgYes:active{background:#ff3b3b;color:#000}
+@keyframes dangerglow{from{box-shadow:0 0 0 2px #000,0 0 6px #ff3b3b}to{box-shadow:0 0 0 2px #000,0 0 22px #ff3b3b}}
+@keyframes dangerblink{50%{opacity:.35}}
+
+/* --- 成長パート：すすみぐあいゲージ --- */
+.route{position:absolute;left:5px;right:5px;top:4px;height:32px;background:rgba(0,0,0,.82);border:2px solid #fff;border-radius:4px;z-index:3}
+.route .rtrack{position:absolute;left:16px;right:16px;top:12px;height:5px;background:#444;border-radius:2px}
+.route .rtrack i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#7fd7ff,#ffd23a);border-radius:2px;transition:width .5s ease-out}
+#gRouteNodes{position:absolute;left:16px;right:16px;top:0;bottom:0}
+.route .rnode{position:absolute;top:1px;width:26px;height:26px;margin-left:-13px;image-rendering:pixelated;filter:drop-shadow(0 0 1px #fff)}
+.route .rnode.done{filter:grayscale(1) brightness(.6);opacity:.7}
+.route .rnode.next{animation:rnext .6s steps(2) infinite}
+.route .rstart{position:absolute;left:0;top:10px;width:9px;height:9px;margin-left:-4px;background:#7fd7ff;border:1px solid #fff}
+.route .rhero{position:absolute;top:-3px;width:30px;height:30px;margin-left:-15px;image-rendering:pixelated;z-index:2;transition:left .5s ease-out;filter:drop-shadow(0 0 2px #000)}
+@keyframes rnext{50%{transform:scale(1.2)}}
+
+/* --- 経験値フィーバー：はねるメタルスライム --- */
+.bgview .mslimes{position:absolute;left:0;right:0;bottom:34px;height:80px;display:none;z-index:1;pointer-events:none}
+.bgview.feverOn .mslimes{display:block}
+.mslimes img{position:absolute;bottom:0;width:55px;height:52px;margin-left:-27px;image-rendering:pixelated;transform-origin:50% 100%;
+  animation:mhop .7s infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.mslimes img:nth-child(1){left:25%;animation-delay:0s}
+.mslimes img:nth-child(2){left:50%;animation-delay:-.23s}
+.mslimes img:nth-child(3){left:75%;animation-delay:-.46s}
+@keyframes mhop{
+  0%{transform:translateY(0) scale(1.18,.8);animation-timing-function:ease-out}
+  12%{transform:translateY(0) scale(.9,1.12);animation-timing-function:ease-out}
+  48%{transform:translateY(-26px) scale(.96,1.05);animation-timing-function:ease-in}
+  86%{transform:translateY(0) scale(1,1)}
+  100%{transform:translateY(0) scale(1.18,.8)}}
+
+/* まだ であっていない てき：くろい シルエット */
+.route .rnode.unk{filter:brightness(0) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #aaa)}
+/* ちょうせい は かいはつモードだけ */
+body:not(.dev) .devonly{display:none!important}
+
+/* Xで シェア */
+#ending .xshare{position:absolute;left:50px;right:50px;top:664px;display:block;text-align:center;text-decoration:none;font-size:17px;padding:9px 0;
+  border-color:#ffd23a;color:#ffd23a;box-shadow:0 0 10px rgba(255,210,58,.45)}
+#ending .xshare:active{background:#ffd23a;color:#000}
+
+</style></head><body>
+<div id="app">
+  <!-- タイトル -->
+  <section id="title" class="scr">
+    <div class="logo"><div class="l1">スロット勇者</div><div class="l2">あなたは 何回目の人生で<br>魔王を 倒せる？</div></div>
+    <img class="hero" src="assets/hero.png" alt="">
+    <div class="tapstart" id="tapstart">タップして はじめる</div>
+    <div class="menu" id="titleMenu" style="display:none">
+      <button class="btn big" id="btnNew">はじめから</button>
+      <button class="btn big" id="btnCont">つづきから</button>
+      <div class="row2"><button class="btn devonly" id="btnAdjT">ちょうせい</button><button class="btn" id="btnSndT">おと：ON</button></div>
+    </div>
+    <div class="rec" id="titleRec"></div>
+    <div class="ver" id="verTxt">スロット勇者 ver 1.0</div>
+  </section>
+
+  <!-- 成長パート -->
+  <section id="grow" class="scr">
+    <div class="topbar"><div class="win" id="gStage">はじまりのむら</div><div class="win life" id="gLife">じんせい 1</div><button class="btn menubtn" data-menu>≡</button></div>
+    <div class="bgview" id="gBg">
+      <div class="mslimes" aria-hidden="true"><img src="assets/metal_slime.png" alt=""><img src="assets/metal_slime.png" alt=""><img src="assets/metal_slime.png" alt=""></div>
+      <div class="route" id="gRoute"><div class="rtrack"><i id="gRouteFill"></i></div><div id="gRouteNodes"></div><img class="rhero" id="gRouteHero" src="assets/adventurer.png" alt=""></div>
+      <div class="tag fever"><span class="rb" id="gFever">経験値フィーバー</span></div>
+      <div class="trs" id="gTrs"></div>
+      <div class="tag job" id="gJob">冒険者</div>
+      <div class="tag spins" id="gSpins">のこり 6かい</div>
+    </div>
+    <div class="win statwin" id="gStats"></div>
+    <div class="hint" id="gHint">まわして ステータスを のばそう</div>
+    <button class="spinbtn" id="spinBtn">まわす</button>
+  </section>
+
+  <!-- バトル -->
+  <section id="battle" class="scr">
+    <div class="topbar"><div class="win" id="bStage">はじまりのむら</div><div class="win life" id="bTurn">ターン 1</div><button class="btn menubtn" data-menu>≡</button></div>
+    <div class="field" id="bField">
+      <div class="fbg" id="bBg"></div>
+      <img class="enemy" id="bEnemy" src="" alt="">
+      <div class="ehud"><span id="bEName">スライム</span><div class="bar"><i id="bEBar" style="width:100%"></i></div></div>
+    </div>
+    <div class="win pwin"><img id="bPImg" src="assets/adventurer.png" alt=""><span id="bPName">冒険者</span>
+      <div class="bar p" id="bPBarW"><i id="bPBar" style="width:100%"></i></div><span class="nums" id="bPNum">100/100</span></div>
+    <div class="win msgwin" id="bMsg"><span class="txt"></span><span class="more">▼</span></div>
+    <div class="win reelwin" id="bReels"></div>
+    <div class="stops" id="bStops">
+      <button class="stopbtn" data-stop="0">とめる</button><button class="stopbtn" data-stop="1">とめる</button><button class="stopbtn" data-stop="2">とめる</button>
+    </div>
+    <div class="bbar"><button class="toggle" id="autoBtn">オート：OFF</button><span id="bHint">タップで メッセージを すすめる</span></div>
+  </section>
+
+  <!-- 転職チャンス -->
+  <section id="cz" class="scr">
+    <div class="ttl rb">転職チャンス！</div>
+    <div class="sub" id="czSub">ランクアップの チャンス</div>
+    <div class="pwrap" id="czP"><img id="czImg" src="assets/adventurer.png" alt=""></div>
+    <div class="jobline" id="czJob">冒険者 → ？？？</div>
+    <div class="win msgwin" id="czMsg"><span class="txt"></span><span class="more">▼</span></div>
+    <div class="act"><button class="btn big" id="czBtn">ちょうせん！</button></div>
+    <div class="bigtxt rb" id="czBig" style="top:150px;display:none">ランクアップ！</div>
+  </section>
+
+  <!-- 転生 -->
+  <section id="rebirth" class="scr">
+    <div class="gwrap"><img src="assets/goddess.png" alt=""></div>
+    <div class="win msgwin" id="rbMsg"><span class="txt"></span><span class="more">▼</span></div>
+    <div class="win inh" id="rbInh"></div>
+    <div class="q" id="rbQ">もう一度 挑戦しますか？</div>
+    <div class="act row2"><button class="btn" id="rbYes">はい</button><button class="btn" id="rbNo">いいえ</button></div>
+  </section>
+
+  <!-- エンディング -->
+  <section id="ending" class="scr">
+    <div class="ttl rb">まおうを たおした！</div>
+    <div class="pwrap"><img id="edImg" src="assets/hero.png" alt=""></div>
+    <div class="win msgwin" id="edMsg"></div>
+    <div class="thanks">あそんでくれて ありがとう！</div>
+    <div class="act row2"><button class="btn" id="edNext">つぎの じんせいへ</button><button class="btn" id="edBtn">タイトルへ</button></div>
+    <a class="btn xshare" id="edShare" href="#" target="_blank" rel="noopener">Xで きろくを ポストする</a>
+  </section>
+
+  <!-- 演出レイヤー -->
+  <div id="cutin"><div class="band"></div><img class="chara" id="ciImg" src="" alt=""><div class="win say"><div class="nm" id="ciName"></div><div id="ciLine"></div></div></div>
+  <div id="freeze"><div class="center"><span class="t rb" id="frText">復活</span><div class="sub" id="frSub"></div></div></div>
+  <div id="banner"><div class="inner" id="bannerIn"></div></div>
+  <div class="redflash" id="redflash"></div>
+  <div class="purpleflash" id="purpleflash"></div>
+  <div id="ragecut"><div class="flames2"></div><img class="dk" src="assets/enemy_demon_king_true.png" alt=""><div class="flames"></div>
+    <div class="telop"><span id="rcTelop"></span></div></div>
+  <div class="whiteout" id="whiteout"></div>
+  <div class="blackout" id="blackout"></div>
+
+  <!-- 中断メニュー -->
+  <div class="ov" id="menu"><div class="win">
+    <div style="text-align:center;font-size:20px">ちゅうだん</div>
+    <div class="stat" id="menuStat"></div>
+    <button class="btn" id="mResume">つづける</button>
+    <button class="btn" id="mSnd">おと：ON</button>
+    <button class="btn devonly" id="mAdj">ちょうせい</button>
+    <button class="btn" id="mTitle">セーブして タイトルへ</button>
+  </div></div>
+
+  <!-- 確認ダイアログ -->
+  <div class="ov" id="dialog"><div class="win"><div class="dlgH"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><g fill="#ff3b3b"><rect x="7" y="1" width="2" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="6" y="3" width="4" height="1"/><rect x="6" y="4" width="4" height="1"/><rect x="5" y="5" width="6" height="1"/><rect x="5" y="6" width="6" height="1"/><rect x="4" y="7" width="8" height="1"/><rect x="4" y="8" width="8" height="1"/><rect x="3" y="9" width="10" height="1"/><rect x="3" y="10" width="10" height="1"/><rect x="2" y="11" width="12" height="1"/><rect x="2" y="12" width="12" height="1"/><rect x="1" y="13" width="14" height="1"/><rect x="1" y="14" width="14" height="1"/></g><rect x="7" y="6" width="2" height="5" fill="#fff"/><rect x="7" y="12" width="2" height="2" fill="#fff"/></svg><span>きけん！</span><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><g fill="#ff3b3b"><rect x="7" y="1" width="2" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="6" y="3" width="4" height="1"/><rect x="6" y="4" width="4" height="1"/><rect x="5" y="5" width="6" height="1"/><rect x="5" y="6" width="6" height="1"/><rect x="4" y="7" width="8" height="1"/><rect x="4" y="8" width="8" height="1"/><rect x="3" y="9" width="10" height="1"/><rect x="3" y="10" width="10" height="1"/><rect x="2" y="11" width="12" height="1"/><rect x="2" y="12" width="12" height="1"/><rect x="1" y="13" width="14" height="1"/><rect x="1" y="14" width="14" height="1"/></g><rect x="7" y="6" width="2" height="5" fill="#fff"/><rect x="7" y="12" width="2" height="2" fill="#fff"/></svg></div><div class="t" id="dlgT"></div>
+    <div class="row2"><button class="btn" id="dlgYes">はい</button><button class="btn" id="dlgNo">いいえ</button></div></div></div>
+
+  <!-- 調整 -->
+  <div class="ov" id="adjust">
+    <div class="hd">ちょうせい</div>
+    <div class="tabs">
+      <button class="toggle on" data-tab="me">じぶん</button><button class="toggle" data-tab="enemy">てき</button>
+      <button class="toggle" data-tab="slot">スロット</button><button class="toggle" data-tab="sim">しさん</button>
+    </div>
+    <div class="body" id="adjBody"></div>
+    <div class="foot">
+      <button class="btn" id="adjSave">ほぞんして とじる</button>
+      <button class="btn" id="adjCancel">とじる</button>
+      <button class="btn" id="adjReset">しょきち</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== スロット勇者 共通ロジック（ゲーム本体と試算で共有） =====
+const SY = (() => {
+  const STAT_KEYS = ['hp', 'atk', 'def', 'mag', 'spd', 'luk'];
+  const STAT_NAMES = ['いのち', 'ちから', 'まもり', 'まほう', 'はやさ', 'うん'];
+  const TIERS = [
+    { name: '白', lo: 1, hi: 3, color: '#ffffff' },
+    { name: '青', lo: 4, hi: 6, color: '#4aa8ff' },
+    { name: '緑', lo: 7, hi: 9, color: '#45e06a' },
+    { name: '赤', lo: 10, hi: 12, color: '#ff4a4a' },
+    { name: '金', lo: 13, hi: 15, color: '#ffd23a' },
+    { name: '虹', lo: 16, hi: 20, color: 'rainbow' },
+  ];
+  const STAGES = [
+    { name: 'はじまりのむら', bg: 'bg_village' },
+    { name: 'たびだちのさばく', bg: 'bg_desert' },
+    { name: 'まよいのもり', bg: 'bg_forest' },
+    { name: 'まぼろしのしま', bg: 'bg_island' },
+    { name: 'まおうのしろ', bg: 'bg_castle' },
+  ];
+  // 行動の種類: atk(ちから) / mag(まほう) / guard / heal / miss
+  const SYMBOLS = {
+    sword:      { name: '剣で斬る',       icon: 'item_sword',            kind: 'atk', p: 1.0 },
+    sword_s:    { name: '強く剣で斬る',   icon: 'item_sword_strong',     kind: 'atk', p: 1.7 },
+    gsword:     { name: '大剣で斬る',     icon: 'item_greatsword',       kind: 'atk', p: 1.2 },
+    gsword_s:   { name: '強く大剣で斬る', icon: 'item_greatsword_strong', kind: 'atk', p: 2.1 },
+    hsword:     { name: '勇者の剣',       icon: 'item_hero_sword',       kind: 'atk', p: 1.7 },
+    lsword:     { name: '伝説の剣',       icon: 'item_legend_sword',     kind: 'atk', p: 2.5 },
+    fire:       { name: '炎魔法',         icon: 'item_fire',             kind: 'mag', p: 1.75 },
+    thunder:    { name: '雷魔法',         icon: 'item_thunder',          kind: 'mag', p: 2.25 },
+    shield:     { name: '盾で守る',       icon: 'item_shield',           kind: 'guard' },
+    shield_i:   { name: '大盾で守る',     icon: 'item_shield_iron',      kind: 'guard' },
+    shield_h:   { name: '勇者の盾',       icon: 'item_shield_hero',      kind: 'guard' },
+    potion_s:   { name: '回復薬(下)',     icon: 'item_potion_s',         kind: 'heal', p: 50 },
+    potion_l:   { name: '回復薬(上)',     icon: 'item_potion_l',         kind: 'heal', p: 100 },
+    blessing:   { name: '女神の癒し',     icon: 'item_blessing',         kind: 'heal', p: 150 },
+    miss:       { name: 'ミス',           icon: 'item_miss',             kind: 'miss' },
+  };
+  const JOBS = {
+    adv:  { name: '冒険者', img: 'adventurer', next: 'merc', guard: 1.1,
+            reel: ['sword', 'sword', 'shield', 'shield', 'potion_s', 'fire', 'sword_s', 'miss'] },
+    merc: { name: '傭兵', img: 'mercenary', next: 'hero', guard: 1.2,
+            reel: ['gsword', 'gsword', 'gsword', 'shield_i', 'potion_l', 'fire', 'gsword_s', 'miss'] },
+    hero: { name: '勇者', img: 'hero', next: null, guard: 1.3,
+            reel: ['hsword', 'hsword', 'shield_h', 'shield_h', 'blessing', 'thunder', 'thunder', 'lsword'] },
+  };
+  const TREASURES = [
+    { id: 'slime_extract', name: 'スライムエキス', desc: '回復 +50', icon: 'tr_slime_extract', stat: 'heal', v: 50 },
+    { id: 'zombie_armor',  name: 'ゾンビの鎧',     desc: 'まもり +50', icon: 'tr_zombie_armor', stat: 'def', v: 50 },
+    { id: 'power_root',    name: 'ちからの根っこ', desc: 'ちから +50', icon: 'tr_power_root', stat: 'atk', v: 50 },
+    { id: 'squid_ink',     name: '輝くイカスミ',   desc: 'まほう +50', icon: 'tr_squid_ink', stat: 'mag', v: 50 },
+    { id: 'royal_cape',    name: '王のマント',     desc: 'いのち +200', icon: 'tr_royal_cape', stat: 'hp', v: 200 },
+  ];
+
+  // 調整画面で変えられる値（%表記のものは%のまま持つ）
+  const DEFAULT_CFG = {
+    ver: 7,
+    initStats: [100, 1, 1, 1, 1, 1],
+    stageSpins: [6, 3, 3, 4, 1],
+    tierW: [35, 30, 25, 5, 3, 2],
+    feverRate: 9, feverCont: 70, feverW: [0, 0, 40, 30, 20, 10],
+    freezeRate: 1, rainbowRate: 0.002, rainbowBoost: 20,
+    czRate: 100, czSuccess: 50, czRevive: 10,
+    critBase: 3, critPerLuck: 0.1, critMult: 1.6, tripleMult: 2,
+    specialRate: 1, specialMult: 3,
+    geniusRate: 3, geniusBonus: 50,
+    rageTurns: 5, rageHp: 50, rageAtk: 1.25, rageSmashRate: 30, rageSmashMult: 1.3,
+    inheritRate: 0.1,
+    enemies: [
+      { name: 'スライム',     img: 'enemy_slime',          hp: 485, atk: 36, def: 16, spd: 44, drop: 3 },
+      { name: 'ゾンビ兵',     img: 'enemy_zombie_soldier', hp: 955, atk: 64, def: 43, spd: 69, drop: 2 },
+      { name: 'かいぶつの木', img: 'enemy_monster_tree',   hp: 2180, atk: 129, def: 93, spd: 107, drop: 1 },
+      { name: 'クラーケン',   img: 'enemy_kraken',         hp: 2690, atk: 348, def: 127, spd: 275, drop: 0.5 },
+      { name: '魔王',         img: 'enemy_demon_king',     rage: true, hp: 4470, atk: 585, def: 153, spd: 412, drop: 0.01 },
+    ],
+  };
+
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const randInt = (rng, lo, hi) => lo + Math.floor(rng() * (hi - lo + 1));
+  function pickTier(rng, weights) {
+    const tot = weights.reduce((a, b) => a + b, 0);
+    let x = rng() * tot;
+    for (let i = 0; i < weights.length; i++) { x -= weights[i]; if (x < 0 && weights[i] > 0) return i; }
+    for (let i = weights.length - 1; i >= 0; i--) if (weights[i] > 0) return i;
+    return 0;
+  }
+  // 1回転の抽選。fever=true ならフィーバー用テーブル
+  function rollSpin(cfg, rng, fever) {
+    const w = fever ? cfg.feverW : cfg.tierW;
+    const tiers = [], gains = [];
+    let rainbow = false, freeze = -1;
+    if (!fever && rng() * 100 < cfg.rainbowRate) rainbow = true;
+    for (let i = 0; i < 6; i++) {
+      const t = rainbow ? 5 : pickTier(rng, w);
+      tiers.push(t); gains.push(randInt(rng, TIERS[t].lo, TIERS[t].hi));
+    }
+    if (!fever && rng() * 100 < cfg.freezeRate) {
+      freeze = Math.floor(rng() * 6);
+    }
+    return { tiers, gains, rainbow, freeze, freezeGain: freeze >= 0 ? randInt(rng, 16, 20) : 0 };
+  }
+  // 結果を反映（ロングフリーズ「復活」は1つを虹に書き換え）
+  function applySpin(cfg, stats, res) {
+    if (res.rainbow) for (let i = 0; i < 6; i++) stats[i] = Math.floor(stats[i] * (1 + cfg.rainbowBoost / 100));
+    if (res.freeze >= 0) { res.tiers[res.freeze] = 5; res.gains[res.freeze] = res.freezeGain; }
+    for (let i = 0; i < 6; i++) stats[i] += res.gains[i];
+  }
+  // 通常回転の回し始めに geniusRate% で「天才」に覚醒（1人生1回、全ステータス+geniusBonus）
+  function rollGenius(cfg, rng, life) { return !!life && !life.genius && rng() * 100 < cfg.geniusRate; }
+  function applyGenius(cfg, stats, life) { for (let i = 0; i < 6; i++) stats[i] += cfg.geniusBonus; life.genius = true; }
+  function growStage(cfg, stats, spins, rng, life) {
+    for (let s = 0; s < spins; s++) {
+      if (rollGenius(cfg, rng, life)) applyGenius(cfg, stats, life);
+      applySpin(cfg, stats, rollSpin(cfg, rng, false));
+      if (rng() * 100 < cfg.feverRate) {
+        do { applySpin(cfg, stats, rollSpin(cfg, rng, true)); } while (rng() * 100 < cfg.feverCont);
+      }
+    }
+  }
+
+  // ===== バトル =====
+  function battleStats(stats, treasures) {
+    const b = { hp: stats[0], atk: stats[1], def: stats[2], mag: stats[3], spd: stats[4], luk: stats[5], heal: 0 };
+    for (const t of TREASURES) if (treasures && treasures.includes(t.id)) b[t.stat] += t.v;
+    return b;
+  }
+  function makeReels(job, rng) {
+    const reels = [];
+    for (let r = 0; r < 3; r++) {
+      const a = JOBS[job].reel.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      reels.push(a);
+    }
+    return reels;
+  }
+  const pctDamage = (power, def) => Math.max(1, Math.floor(power * 100 / (100 + Math.max(0, def))));
+
+  // 1ターンを解決し、演出用のイベント列を返す。st = {php, ehp}
+  // special: 第3停止後の「必殺の一撃」（(ちから＋まほう)×倍率、まもり無視）
+  // 魔王（e.rage）は「rageTurns ターン経過」か「HP rageHp% 以下」で本気になる（1回きり）
+  function resolveTurn(cfg, p, job, e, st, syms, rng, special) {
+    const ev = [];
+    st.turn = (st.turn || 0) + 1;
+    const rageCheck = () => {
+      if (e.rage && !st.rage && st.ehp > 0 && (st.turn > cfg.rageTurns || st.ehp <= e.hp * cfg.rageHp / 100)) {
+        st.rage = true; ev.push({ t: 'rage' });
+      }
+    };
+    rageCheck();
+    if (special) {
+      const d = Math.floor((p.atk + p.mag) * cfg.specialMult);
+      st.ehp = Math.max(0, st.ehp - d);
+      ev.push({ t: 'special', dmg: d, ehp: st.ehp });
+      if (st.ehp <= 0) { ev.push({ t: 'win' }); return ev; }
+      rageCheck();
+    }
+    const triple = syms[0] === syms[1] && syms[1] === syms[2] && syms[0] !== 'miss';
+    const mult = triple ? cfg.tripleMult : 1;
+    if (triple) ev.push({ t: 'triple', sym: syms[0] });
+    const gStep = p.def * (JOBS[job].guard - 1) * mult;
+    let guard = 0;
+    const crit = (cfg.critBase + p.luk * cfg.critPerLuck) / 100;
+    const playerFirst = p.spd > e.spd || (p.spd === e.spd && rng() < 0.5);
+    const player = (preGuarded) => {
+      for (const id of syms) {
+        const s = SYMBOLS[id];
+        if (s.kind === 'atk' || s.kind === 'mag') {
+          let power = (s.kind === 'atk' ? p.atk : p.mag) * s.p * mult;
+          const c = rng() < crit; if (c) power *= cfg.critMult;
+          const d = pctDamage(power, e.def);
+          st.ehp = Math.max(0, st.ehp - d);
+          ev.push({ t: 'patk', sym: id, dmg: d, crit: c, ehp: st.ehp });
+          if (st.ehp <= 0) { ev.push({ t: 'win' }); return true; }
+          rageCheck();
+        } else if (s.kind === 'guard') {
+          if (!preGuarded) guard += gStep;
+          ev.push({ t: 'guard', sym: id, add: Math.round(gStep) });
+        } else if (s.kind === 'heal') {
+          const h = Math.round((s.p + p.heal) * mult);
+          const before = st.php; st.php = Math.min(p.hp, st.php + h);
+          ev.push({ t: 'heal', sym: id, amt: st.php - before, php: st.php });
+        } else ev.push({ t: 'miss', sym: id });
+      }
+      return false;
+    };
+    const enemy = () => {
+      let power = e.atk * (st.rage ? cfg.rageAtk : 1);
+      const smash = !!st.rage && rng() * 100 < cfg.rageSmashRate;
+      if (smash) power *= cfg.rageSmashMult;
+      const d = pctDamage(power, p.def + guard);
+      st.php = Math.max(0, st.php - d);
+      ev.push({ t: 'eatk', dmg: d, php: st.php, guarded: guard > 0, smash });
+      if (st.php <= 0) { ev.push({ t: 'lose' }); return true; }
+      return false;
+    };
+    ev.push({ t: 'order', playerFirst });
+    if (playerFirst) { if (!player(false)) enemy(); }
+    else {
+      for (const id of syms) if (SYMBOLS[id].kind === 'guard') guard += gStep;
+      if (guard > 0) ev.push({ t: 'preguard' });
+      if (!enemy()) player(true);
+    }
+    return ev;
+  }
+  function battleSim(cfg, stats, treasures, job, e, rng, maxTurns = 80) {
+    const p = battleStats(stats, treasures);
+    const st = { php: p.hp, ehp: e.hp, turn: 0, rage: false };
+    const reel = JOBS[job].reel;
+    for (let t = 1; t <= maxTurns; t++) {
+      const syms = [0, 1, 2].map(() => reel[Math.floor(rng() * reel.length)]);
+      const ev = resolveTurn(cfg, p, job, e, st, syms, rng, rng() * 100 < cfg.specialRate);
+      const last = ev[ev.length - 1].t;
+      if (last === 'win') return { win: true, turns: t };
+      if (last === 'lose') return { win: false, turns: t };
+    }
+    return { win: false, turns: maxTurns };
+  }
+  const dropChance = (cfg, e, luk) => (e.drop + luk * 0.1) / 100;
+
+  // 1回の人生を最後までシミュレーション
+  function simLife(cfg, init, treasures, rng) {
+    const stats = init.slice(); let job = 'adv'; const got = []; const life = { genius: false };
+    for (let si = 0; si < 5; si++) {
+      growStage(cfg, stats, cfg.stageSpins[si], rng, life);
+      const e = cfg.enemies[si];
+      const r = battleSim(cfg, stats, treasures.concat(got), job, e, rng);
+      if (!r.win) return { reached: si, cleared: false, stats, got };
+      const tr = TREASURES[si];
+      if (!treasures.includes(tr.id) && !got.includes(tr.id) && rng() < dropChance(cfg, e, stats[5] + 0)) got.push(tr.id);
+      if (JOBS[job].next && rng() * 100 < cfg.czRate && (rng() * 100 < cfg.czSuccess || rng() * 100 < cfg.czRevive)) job = JOBS[job].next;
+    }
+    return { reached: 5, cleared: true, stats, got };
+  }
+  function inherit(cfg, init, final) {
+    return init.map((v, i) => v + Math.floor(Math.max(0, final[i] - v) * cfg.inheritRate));
+  }
+  // 調整画面用の試算：1周目（引き継ぎ・お宝なし）の突破率
+  function estimate(cfg, n, rng) {
+    const reach = [0, 0, 0, 0, 0], win = [0, 0, 0, 0, 0];
+    for (let i = 0; i < n; i++) {
+      const r = simLife(cfg, cfg.initStats.slice(), [], rng);
+      for (let s = 0; s <= Math.min(r.reached, 4); s++) reach[s]++;
+      for (let s = 0; s < r.reached; s++) win[s]++;
+    }
+    return cfg.enemies.map((e, i) => ({ name: e.name, reach: reach[i] / n, rate: reach[i] ? win[i] / reach[i] : 0 }));
+  }
+  function mulberry32(a) {
+    return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  return { STAT_KEYS, STAT_NAMES, TIERS, STAGES, SYMBOLS, JOBS, TREASURES, DEFAULT_CFG, clone, randInt,
+    rollSpin, applySpin, growStage, rollGenius, applyGenius, battleStats, makeReels, resolveTurn, battleSim, dropChance, simLife,
+    inherit, estimate, mulberry32, pctDamage };
+})();
+if (typeof module !== 'undefined') module.exports = SY;
+
+</script>
+<script>
+// ===== スロット勇者 本体 =====
+(() => {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const rng = Math.random;
+const A = (n) => 'assets/' + n + '.png';
+
+// ---------- 画面サイズ（360x720を画面に合わせて拡大縮小） ----------
+const app = $('#app');
+function fit() {
+  const w = window.innerWidth, h = window.innerHeight;
+  const s = Math.min(w / 360, h / 720);
+  app.style.transform = `scale(${s})`;
+  app.style.left = Math.round((w - 360 * s) / 2) + 'px';
+  app.style.top = Math.round((h - 720 * s) / 2) + 'px';
+}
+window.addEventListener('resize', fit); fit();
+
+// ---------- 保存（localStorage。使えない環境ではメモリのみ） ----------
+const KEY = { legacy: 'slotyusha.legacy.v1', save: 'slotyusha.save.v1', cfg: 'slotyusha.cfg.v1', rec: 'slotyusha.rec.v1', opt: 'slotyusha.opt.v1' };
+const mem = {};
+const store = {
+  get(k) { try { const v = localStorage.getItem(k); if (v != null) return JSON.parse(v); } catch (e) {} return mem[k] ?? null; },
+  set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} },
+};
+function mergeCfg(base, saved) {
+  const out = SY.clone(base);
+  if (!saved) return out;
+  if (saved.ver !== base.ver) { saved = Object.assign({}, saved); delete saved.tierW; delete saved.czRate; delete saved.feverRate; delete saved.feverCont; delete saved.enemies; delete saved.critMult; }
+  for (const k of Object.keys(out)) {
+    if (saved[k] === undefined) continue;
+    if (k === 'enemies') saved.enemies.forEach((e, i) => { if (out.enemies[i]) Object.assign(out.enemies[i], e); });
+    else if (Array.isArray(out[k])) saved[k].forEach((v, i) => { if (i < out[k].length && typeof v === 'number') out[k][i] = v; });
+    else if (typeof out[k] === 'number' && typeof saved[k] === 'number') out[k] = saved[k];
+  }
+  return out;
+}
+// かいはつモード（URLに ?dev か #dev、または タイトルの ver を 7かい タップ）のときだけ「ちょうせい」が つかえる
+let DEV = /[?&#]dev\b/.test(location.search + location.hash) || store.get('slotyusha.dev.v1') === true;
+document.body.classList.toggle('dev', DEV);
+let cfg = DEV ? mergeCfg(SY.DEFAULT_CFG, store.get(KEY.cfg)) : SY.clone(SY.DEFAULT_CFG);
+let opt = Object.assign({ sound: true, auto: false }, store.get(KEY.opt) || {});
+let rec = Object.assign({ bestLives: null, clears: 0, maxStage: 0 }, store.get(KEY.rec) || {});
+// であった ことの ある てき（いちばん おく の ばんごう）
+if (typeof rec.seen !== 'number') rec.seen = rec.maxStage >= 5 ? 4 : rec.maxStage - 1;
+let G = store.get(KEY.save);
+// うけついだ ちから（転生・クリアをこえて のこる。「はじめから」で しょきか）
+let legacy = store.get(KEY.legacy);
+if (!Array.isArray(legacy) || legacy.length !== 6) legacy = G ? G.init.map((v, i) => Math.max(0, v - cfg.initStats[i])) : [0, 0, 0, 0, 0, 0];
+const saveLegacy = () => store.set(KEY.legacy, legacy);
+saveLegacy();
+const startStats = () => cfg.initStats.map((v, i) => v + legacy[i]);
+const lifeBonus = () => G.stats.map((v, i) => Math.floor(Math.max(0, v - G.init[i]) * cfg.inheritRate));
+function addLegacy() { if (G.legacyDone) return; const b = lifeBonus(); legacy = legacy.map((v, i) => v + b[i]); G.legacyDone = true; saveLegacy(); }
+const saveGame = () => { if (G) store.set(KEY.save, G); };
+const saveOpt = () => store.set(KEY.opt, opt);
+const saveRec = () => store.set(KEY.rec, rec);
+
+function newGame() {
+  const s0 = startStats();
+  return { v: 1, life: 1, init: s0, stats: s0.slice(), job: 'adv', stage: 0,
+    spinsLeft: cfg.stageSpins[0], fever: false, feverChain: 0, treasures: [], phase: 'grow', battle: null, stageIntro: true };
+}
+
+// ---------- サウンド（WebAudioで生成） ----------
+const AU = (() => {
+  let ctx = null, master, sfx, bgm, nbuf, timer = null, song = null, songName = null, step = 0, nextT = 0;
+  const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const freq = (s) => { const m = /^([A-G])([#b]?)(\d)$/.exec(s); if (!m) return 0;
+    const n = NOTE[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (+m[3] + 1) * 12; return 440 * Math.pow(2, (n - 69) / 12); };
+  function init() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = opt.sound ? 1 : 0; master.connect(ctx.destination);
+      sfx = ctx.createGain(); sfx.gain.value = 0.2; sfx.connect(master);
+      // 残響（ホール風）とディレイで効果音に厚みを出す
+      const len = Math.floor(ctx.sampleRate * 2.2), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+      const rev = ctx.createConvolver(); rev.buffer = ir; const revG = ctx.createGain(); revG.gain.value = 0.32;
+      sfx.connect(rev); rev.connect(revG); revG.connect(master);
+      const dl = ctx.createDelay(1); dl.delayTime.value = 0.16; const fb = ctx.createGain(); fb.gain.value = 0.28; const dlG = ctx.createGain(); dlG.gain.value = 0.16;
+      sfx.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(dlG); dlG.connect(master);
+      bgm = ctx.createGain(); bgm.gain.value = 0.06; bgm.connect(master);
+      nbuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      if (songName) { const n = songName; songName = null; play(n); }
+    } catch (e) { ctx = null; }
+  }
+  function tone(f, d, type = 'square', v = 0.5, t0 = 0, f2 = null, dest = null) {
+    if (!ctx || !f) return; const t = ctx.currentTime + t0;
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type;
+    o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.connect(g); g.connect(dest || sfx); o.start(t); o.stop(t + d + 0.03);
+    if (!dest && type !== 'sine') {
+      const o2 = ctx.createOscillator(); o2.type = type; o2.detune.value = 9;
+      o2.frequency.setValueAtTime(f, t); if (f2) o2.frequency.exponentialRampToValueAtTime(f2, t + d);
+      const g2 = ctx.createGain(); g2.gain.setValueAtTime(v * 0.45, t); g2.gain.exponentialRampToValueAtTime(0.001, t + d);
+      o2.connect(g2); g2.connect(sfx); o2.start(t); o2.stop(t + d + 0.03);
+    }
+  }
+  function noise(d, v = 0.5, t0 = 0, f = 1800, f2 = null, type = 'lowpass') {
+    if (!ctx) return; const t = ctx.currentTime + t0;
+    const s = ctx.createBufferSource(); s.buffer = nbuf; s.loop = true;
+    const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f, t);
+    if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + d);
+    const g = ctx.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    s.connect(fl); fl.connect(g); g.connect(sfx); s.start(t); s.stop(t + d + 0.03);
+  }
+  const arp = (notes, gap, d, type = 'square', v = 0.4, t0 = 0) => notes.forEach((n, i) => tone(freq(n), d, type, v, t0 + i * gap));
+  const chord = (notes, d, type = 'square', v = 0.25, t0 = 0) => notes.forEach((n) => tone(freq(n), d, type, v, t0));
+  const boom = (t0 = 0, v = 0.9) => { tone(140, 0.7, 'sine', v, t0, 35); noise(0.5, 0.5, t0, 700, 60); };
+  const sparkle = (t0 = 0, n = 10, v = 0.18) => { for (let i = 0; i < n; i++) tone(freq('C6') * Math.pow(2, Math.floor(Math.random() * 15) / 12), 0.16, 'triangle', v, t0 + i * 0.055); };
+  const SE = {
+    click: () => tone(1320, 0.05, 'square', 0.25),
+    tick: () => tone(1500, 0.02, 'square', 0.08),
+    stop: () => { tone(520, 0.08, 'square', 0.35, 0, 260); tone(90, 0.08, 'sine', 0.4, 0, 50); },
+    bigstop: () => { boom(0, 0.8); tone(180, 0.25, 'square', 0.4, 0, 60); chord(['C5', 'G5', 'C6'], 0.4, 'square', 0.16, 0.02); },
+    gain: (t) => { arp(['C5', 'E5', 'G5', 'C6', 'E6', 'G6'].slice(0, t + 1), 0.05, 0.14, 'square', 0.28); if (t >= 3) { chord(['C5', 'E5', 'G5', 'C6'], 0.6, 'square', 0.12, 0.05 * (t + 1)); sparkle(0.05 * (t + 1), t * 2); } },
+    cutin: (t) => { noise(0.3, 0.5, 0, 3000, 400, 'bandpass'); boom(0.05, 0.7);
+      const c = t >= 5 ? ['C5', 'E5', 'G5', 'C6', 'E6', 'G6', 'C7'] : t >= 4 ? ['G4', 'C5', 'E5', 'G5', 'C6'] : ['A4', 'C5', 'E5', 'A5'];
+      arp(c, 0.06, 0.3, 'square', 0.3, 0.1); chord(c.slice(-3), 0.9, 'square', 0.14, 0.1 + c.length * 0.06); if (t >= 4) sparkle(0.4, t * 3); },
+    fever: () => { boom(0, 0.6); arp(['C5', 'G5', 'E5', 'C6', 'G5', 'E6', 'C6', 'G6'], 0.06, 0.18, 'square', 0.3);
+      chord(['C5', 'E5', 'G5', 'C6'], 0.25, 'square', 0.14, 0.55); chord(['D5', 'F#5', 'A5', 'D6'], 0.9, 'square', 0.14, 0.75); sparkle(0.75, 14); },
+    rumble: () => { noise(1.6, 0.6, 0, 300, 80); tone(70, 1.6, 'sawtooth', 0.25, 0, 35); tone(45, 1.6, 'sine', 0.5, 0, 30); },
+    revive: () => { boom(0, 1); chord(['C5', 'G5', 'C6', 'E6'], 1.4, 'square', 0.13, 0.02); arp(['C6', 'E6', 'G6', 'C7'], 0.05, 0.6, 'triangle', 0.45, 0.05); sparkle(0.2, 20, 0.2); },
+    genius: () => { boom(0, 1); chord(['G4', 'D5', 'G5', 'B5'], 0.35, 'square', 0.14, 0.02); chord(['A4', 'E5', 'A5', 'C#6'], 0.35, 'square', 0.14, 0.32);
+      chord(['B4', 'F#5', 'B5', 'D#6', 'F#6'], 1.6, 'square', 0.13, 0.62); arp(['B5', 'D#6', 'F#6', 'B6', 'D#7'], 0.06, 0.5, 'triangle', 0.4, 0.62); sparkle(0.9, 24, 0.2); },
+    rainbow: () => { boom(0, 0.9); for (let i = 0; i < 12; i++) tone(freq('C5') * Math.pow(2, i / 6), 0.2, 'square', 0.22, i * 0.05); chord(['C5', 'E5', 'G5', 'B5', 'D6'], 1.5, 'square', 0.12, 0.62); sparkle(0.62, 26, 0.2); },
+    encounter: () => { for (let i = 0; i < 8; i++) tone(200 + i * 120, 0.06, 'square', 0.3, i * 0.04); },
+    slash: () => { noise(0.15, 0.6, 0, 6000, 800, 'highpass'); tone(300, 0.12, 'square', 0.3, 0.02, 80); tone(110, 0.15, 'sine', 0.5, 0.03, 50); },
+    crit: () => { SE.slash(); boom(0.03, 0.7); arp(['E6', 'B6', 'E7'], 0.05, 0.2, 'square', 0.3, 0.08); },
+    fire: () => { noise(0.45, 0.6, 0, 400, 3000, 'bandpass'); tone(120, 0.4, 'sawtooth', 0.2, 0, 300); },
+    thunder: () => { noise(0.5, 0.8, 0, 8000, 200); tone(60, 0.4, 'square', 0.4); },
+    guard: () => { tone(320, 0.12, 'triangle', 0.6); tone(640, 0.2, 'square', 0.15, 0.03); },
+    heal: () => arp(['C5', 'E5', 'G5', 'C6', 'E6'], 0.05, 0.25, 'triangle', 0.5),
+    miss: () => tone(700, 0.3, 'sine', 0.4, 0, 150),
+    hurt: () => { tone(160, 0.25, 'square', 0.5, 0, 50); noise(0.2, 0.5, 0, 1200); },
+    triple: () => { arp(['E5', 'G#5', 'B5', 'E6', 'G#6', 'B6'], 0.045, 0.22, 'square', 0.3); chord(['E5', 'B5', 'E6'], 0.7, 'square', 0.13, 0.27); sparkle(0.27, 8); },
+    win: () => { const n = ['C5', 'C5', 'C5', 'G5', 'F5', 'G5']; arp(n, 0.11, 0.2, 'square', 0.3);
+      chord(['C5', 'E5', 'G5', 'C6'], 1.3, 'square', 0.15, 0.66); tone(freq('C3'), 1.3, 'triangle', 0.6, 0.66); sparkle(0.7, 12); },
+    lose: () => arp(['E4', 'D#4', 'D4', 'C#4'], 0.28, 0.4, 'square', 0.35),
+    item: () => { arp(['G5', 'A5', 'B5', 'D6', 'G6'], 0.07, 0.22, 'square', 0.3); chord(['G5', 'B5', 'D6', 'G6'], 0.9, 'triangle', 0.25, 0.35); sparkle(0.35, 10); },
+    charge: () => { for (let i = 0; i < 20; i++) tone(300 + i * 40, 0.08, 'square', 0.15, i * 0.1); },
+    rankup: () => { boom(0, 0.9); arp(['C5', 'E5', 'G5', 'C6'], 0.08, 0.22, 'square', 0.32); arp(['D5', 'F#5', 'A5', 'D6', 'F#6', 'A6', 'D7'], 0.07, 0.35, 'square', 0.28, 0.36);
+      chord(['D5', 'F#5', 'A5', 'D6', 'F#6'], 1.6, 'square', 0.12, 0.85); tone(freq('D3'), 1.6, 'triangle', 0.6, 0.85); sparkle(0.85, 24, 0.2); },
+    rage: () => { boom(0, 1); chord(['A2', 'D#3', 'A3'], 1.6, 'sawtooth', 0.12, 0.05); noise(1.4, 0.7, 0, 120, 1500, 'bandpass'); tone(55, 1.4, 'sawtooth', 0.35, 0, 110); arp(['A3', 'C4', 'D#4', 'F#4', 'A4'], 0.12, 0.5, 'square', 0.3, 0.3); },
+    special: () => { boom(0, 1); arp(['C5', 'E5', 'G5', 'C6', 'E6', 'G6', 'C7'], 0.04, 0.5, 'square', 0.3); noise(0.6, 0.6, 0, 200, 4000, 'bandpass');
+      chord(['C5', 'G5', 'C6', 'E6', 'G6'], 1.5, 'square', 0.13, 0.3); tone(freq('C2'), 1.5, 'triangle', 0.7, 0.3); sparkle(0.3, 20, 0.2); },
+    fail: () => arp(['G4', 'F4', 'D#4', 'C4'], 0.22, 0.4, 'triangle', 0.5),
+  };
+  // BGM（オリジナル旋律。'-' は伸ばす、'.' は休み、'|' は小節区切り）
+  const SONGS = {
+    title: { bpm: 112, tr: [
+      ['square', 0.5, 'G4 - C5 - D5 - E5 - | F5 - E5 - D5 - C5 - | D5 - - - G4 - - - | E5 - D5 C5 D5 - - - | C5 - E5 - G5 - - E5 | F5 - A5 - G5 - - - | E5 - C5 - D5 - B4 - | C5 - - - . . . .'],
+      ['triangle', 0.9, 'C3 . G3 . C3 . G3 . | F3 . C4 . F3 . C4 . | G3 . D4 . G3 . D4 . | G3 . B3 . G3 . . . | A3 . E4 . A3 . E4 . | F3 . C4 . F3 . C4 . | G3 . D4 . G3 . B3 . | C3 . G3 . C3 . . .']] },
+    field: { bpm: 132, tr: [
+      ['square', 0.4, 'E5 - G5 - A5 - G5 E5 | D5 - C5 - D5 - E5 - | C5 - E5 - G5 - C6 - | B5 - A5 - G5 - - - | A5 - G5 - E5 - D5 - | C5 - D5 - E5 - G5 - | F5 - E5 - D5 - B4 - | C5 - - - . . . .'],
+      ['triangle', 0.8, 'C3 G3 C3 G3 C3 G3 C3 G3 | G2 D3 G2 D3 G2 D3 G2 D3 | A2 E3 A2 E3 A2 E3 A2 E3 | E3 B3 E3 B3 E3 B3 E3 B3 | F2 C3 F2 C3 F2 C3 F2 C3 | C3 G3 C3 G3 C3 G3 C3 G3 | G2 D3 G2 D3 G2 D3 G2 D3 | C3 G3 C3 G3 C3 . . .']] },
+    castle: { bpm: 96, tr: [
+      ['square', 0.35, 'A4 - - C5 B4 - G#4 - | A4 - E4 - - - - - | F4 - - A4 G4 - E4 - | F4 - - - E4 - - - | A4 - C5 - E5 - D5 C5 | B4 - G#4 - E4 - - - | F4 - A4 - D5 - C5 B4 | A4 - - - - - - -'],
+      ['triangle', 0.9, 'A2 - A2 - A2 - A2 - | A2 - A2 - A2 - A2 - | F2 - F2 - F2 - F2 - | E2 - E2 - E2 - E2 - | A2 - A2 - A2 - A2 - | E2 - E2 - E2 - E2 - | D2 - D2 - E2 - E2 - | A2 - A2 - A2 - A2 -']] },
+    battle: { bpm: 160, tr: [
+      ['square', 0.4, 'A4 A4 C5 A4 E5 - D5 C5 | B4 B4 D5 B4 E5 - - - | A4 A4 C5 A4 F5 - E5 D5 | E5 - G#5 - B5 - - - | A5 - G5 F5 E5 - C5 - | D5 - C5 B4 A4 - E4 - | F4 - A4 - D5 - C5 B4 | A4 - - - E4 - - -'],
+      ['triangle', 0.9, 'A2 A3 A2 A3 A2 A3 A2 A3 | G2 G3 G2 G3 G2 G3 G2 G3 | F2 F3 F2 F3 F2 F3 F2 F3 | E2 E3 E2 E3 E2 E3 E2 E3 | F2 F3 F2 F3 C3 C4 C3 C4 | D2 D3 D2 D3 A2 A3 A2 A3 | D2 D3 D2 D3 E2 E3 E2 E3 | A2 A3 A2 A3 E2 E3 E2 E3']] },
+    boss: { bpm: 150, tr: [
+      ['square', 0.4, 'D5 - - D5 C#5 - D5 - | F5 - E5 - D5 - A4 - | Bb4 - - Bb4 A4 - Bb4 - | D5 - C5 - Bb4 - A4 - | D5 - F5 - A5 - G5 F5 | E5 - C#5 - A4 - - - | D6 - C6 - Bb5 - A5 - | G5 - F5 - E5 - C#5 -'],
+      ['triangle', 0.95, 'D2 D2 D3 D2 D2 D2 D3 D2 | D2 D2 D3 D2 D2 D2 D3 D2 | Bb1 Bb1 Bb2 Bb1 Bb1 Bb1 Bb2 Bb1 | G1 G1 G2 G1 A1 A1 A2 A1 | D2 D2 D3 D2 D2 D2 D3 D2 | A1 A1 A2 A1 A1 A1 A2 A1 | Bb1 Bb1 Bb2 Bb1 G1 G1 G2 G1 | A1 A1 A2 A1 A1 A1 C#2 A1']] },
+    boss2: { bpm: 178, tr: [
+      ['square', 0.4, 'D5 D5 F5 D5 G#5 - F5 D5 | C#5 C#5 E5 C#5 A5 - - - | D5 D5 F5 D5 Bb5 - A5 G5 | A5 - C#6 - E6 - - - | D6 - C6 Bb5 A5 - F5 - | G5 - F5 E5 D5 - A4 - | Bb4 - D5 - G5 - F5 E5 | D5 - C#5 - D5 - - -'],
+      ['sawtooth', 0.5, 'D2 D3 D2 D3 D2 D3 D2 D3 | A1 A2 A1 A2 A1 A2 A1 A2 | Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 | A1 A2 A1 A2 A1 A2 C#2 C#3 | Bb1 Bb2 Bb1 Bb2 F1 F2 F1 F2 | G1 G2 G1 G2 D2 D3 D2 D3 | G1 G2 G1 G2 A1 A2 A1 A2 | D2 D3 D2 D3 A1 A2 A1 A2']] },
+    cz: { bpm: 140, tr: [
+      ['square', 0.3, 'E5 . E5 . F5 . E5 . | E5 . E5 . G5 . F5 . | E5 . E5 . F5 . E5 . | B5 - - - A5 - G#5 -'],
+      ['triangle', 0.9, 'E2 E2 E2 E2 E2 E2 E2 E2 | E2 E2 E2 E2 E2 E2 E2 E2 | F2 F2 F2 F2 F2 F2 F2 F2 | E2 E2 E2 E2 E2 E2 E2 E2']] },
+    rebirth: { bpm: 80, tr: [
+      ['triangle', 0.7, 'E5 - - - D5 - C5 - | D5 - - - G4 - - - | C5 - - - B4 - A4 - | B4 - - - - - - - | A4 - - - C5 - E5 - | D5 - - - G5 - - - | E5 - D5 - C5 - B4 - | C5 - - - - - - -'],
+      ['triangle', 0.5, 'A2 - E3 - A3 - E3 - | G2 - D3 - G3 - D3 - | F2 - C3 - F3 - C3 - | E2 - B2 - E3 - B2 - | F2 - C3 - F3 - C3 - | G2 - D3 - G3 - D3 - | E2 - B2 - E3 - B2 - | A2 - E3 - A3 - - -']] },
+    ending: { bpm: 120, tr: [
+      ['square', 0.45, 'C5 - C5 C5 G5 - - - | A5 - G5 - F5 - E5 - | F5 - - F5 E5 - D5 - | E5 - - - - - - - | C5 - E5 - G5 - C6 - | B5 - A5 - G5 - E5 - | F5 - D5 - B4 - G5 - | C6 - - - - - - -'],
+      ['triangle', 0.9, 'C3 G3 C4 G3 C3 G3 C4 G3 | F2 C3 F3 C3 F2 C3 F3 C3 | D3 A3 D4 A3 G2 D3 G3 D3 | C3 G3 C4 G3 C3 G3 C4 G3 | A2 E3 A3 E3 E2 B2 E3 B2 | F2 C3 F3 C3 C3 G3 C4 G3 | D3 A3 D4 A3 G2 D3 G3 D3 | C3 G3 C4 G3 C3 . . .']] },
+  };
+  const parsed = {};
+  for (const [k, s] of Object.entries(SONGS)) parsed[k] = { bpm: s.bpm, tr: s.tr.map(([w, v, n]) => ({ w, v, n: n.replace(/\|/g, ' ').trim().split(/\s+/) })) };
+  function sched() {
+    if (!ctx || !song) return;
+    const dt = 60 / song.bpm / 2;
+    while (nextT < ctx.currentTime + 0.15) {
+      for (const tr of song.tr) {
+        const tok = tr.n[step % tr.n.length];
+        if (tok !== '-' && tok !== '.') {
+          let len = 1; while (tr.n[(step + len) % tr.n.length] === '-' && len < 16) len++;
+          const t0 = Math.max(0, nextT - ctx.currentTime);
+          tone(freq(tok), len * dt * 0.92, tr.w, tr.v, t0, null, bgm);
+        }
+      }
+      step++; nextT += dt;
+    }
+  }
+  function play(name) {
+    if (songName === name) return;
+    songName = name; if (timer) clearInterval(timer); timer = null;
+    if (!ctx || !name) return;
+    song = parsed[name]; step = 0; nextT = ctx.currentTime + 0.08; timer = setInterval(sched, 30);
+  }
+  function setOn(on) { if (master) master.gain.setValueAtTime(on ? 1 : 0, ctx.currentTime); }
+  return { init, play, setOn, se: (n, a) => { try { SE[n] && SE[n](a); } catch (e) {} } };
+})();
+const se = AU.se;
+document.addEventListener('pointerdown', () => AU.init(), { capture: true });
+
+function sndLabel() { return 'おと：' + (opt.sound ? 'ON' : 'OFF'); }
+function toggleSound() { opt.sound = !opt.sound; saveOpt(); AU.setOn(opt.sound); $$('#btnSndT,#mSnd').forEach((b) => (b.textContent = sndLabel())); }
+
+// ---------- 画像の先読み ----------
+const IMGS = ['hero', 'adventurer', 'mercenary', 'goddess', 'rival', 'king', 'enemy_slime', 'enemy_zombie_soldier',
+  'enemy_monster_tree', 'enemy_kraken', 'enemy_demon_king', 'enemy_demon_king_true', 'metal_slime', 'bg_village', 'bg_desert', 'bg_forest', 'bg_island', 'bg_castle',
+  ...Object.values(SY.SYMBOLS).map((s) => s.icon), ...SY.TREASURES.map((t) => t.icon)];
+IMGS.forEach((n) => { const i = new Image(); i.src = A(n); });
+
+// ---------- 小物 ----------
+let skipList = [];
+function wait(ms) {
+  return new Promise((res) => { const done = () => { clearTimeout(t); skipList = skipList.filter((f) => f !== done); res(); };
+    const t = setTimeout(done, ms); skipList.push(done); });
+}
+function skip() { skipList.slice().forEach((f) => f()); }
+function waitTap(moreEl) {
+  return new Promise((res) => {
+    if (moreEl) moreEl.style.display = 'block';
+    const h = (e) => { e.preventDefault(); app.removeEventListener('pointerdown', h, true); if (moreEl) moreEl.style.display = 'none'; res(); };
+    setTimeout(() => app.addEventListener('pointerdown', h, true), 120);
+  });
+}
+// メッセージ窓に文字を流す（タップで全文）
+async function say(win, text, speed = 16, keep = false) {
+  const el = $('.txt', win) || win; const base = keep ? el.textContent : ''; el.textContent = base;
+  let skipped = false; const sk = () => { skipped = true; };
+  skipList.push(sk);
+  for (let i = 0; i < text.length; i++) {
+    if (skipped) { el.textContent = base + text; break; }
+    el.textContent = base + text.slice(0, i + 1);
+    if (i % 2 === 0) se('tick');
+    await sleep(speed);
+  }
+  skipList = skipList.filter((f) => f !== sk);
+}
+function show(id) { $$('.scr').forEach((s) => s.classList.toggle('on', s.id === id)); }
+async function banner(html, ms = 1100) {
+  const b = $('#banner'); $('#bannerIn').innerHTML = html; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+  await wait(ms); b.classList.remove('on');
+}
+function tierSpan(t, text) { return `<span class="${t === 5 ? 'rb' : 'c' + t}">${text}</span>`; }
+function flashWhite(ms = 250) { const w = $('#whiteout'); w.style.opacity = 1; setTimeout(() => (w.style.opacity = 0), ms); }
+function dialog(text, o = {}) {
+  return new Promise((res) => {
+    const dg = $('#dialog'), yes = $('#dlgYes'), no = $('#dlgNo');
+    $('#dlgT').textContent = text; dg.classList.toggle('danger', !!o.danger);
+    yes.textContent = o.yes || 'はい'; no.textContent = o.no || 'いいえ';
+    dg.classList.add('on');
+    const fin = (v) => { dg.classList.remove('on', 'danger'); yes.onclick = no.onclick = null; se('click'); res(v); };
+    yes.onclick = () => fin(true); no.onclick = () => fin(false);
+  });
+}
+let busy = false;
+
+// ---------- タイトル ----------
+function enterTitle() {
+  show('title'); AU.play('title'); busy = false;
+  $('#btnCont').disabled = !G;
+  $('#btnSndT').textContent = sndLabel();
+  $('#titleRec').innerHTML = rec.bestLives ? `さいこうきろく：じんせい ${rec.bestLives}かいめで クリア（クリア ${rec.clears}かい）`
+    : rec.maxStage > 0 ? `とうたつ：${SY.STAGES[Math.min(rec.maxStage, 4)].name}` : '';
+  if (legacy.some((v) => v > 0)) $('#titleRec').innerHTML += '<br>うけついだ ちから：' + SY.STAT_NAMES.map((n, i) => legacy[i] ? `${n}+${legacy[i]}` : '').filter(Boolean).join(' ');
+}
+$('#tapstart').parentElement.addEventListener('pointerdown', () => {
+  if ($('#titleMenu').style.display === 'none') { $('#titleMenu').style.display = 'flex'; $('#tapstart').style.display = 'none'; AU.init(); AU.play('title'); }
+});
+$('#btnNew').onclick = async () => {
+  se('click');
+  const hasLegacy = legacy.some((v) => v > 0);
+  if (G || hasLegacy) {
+    const lost = G && hasLegacy ? 'セーブデータと\nうけついだ ちからが' : G ? 'セーブデータが' : 'うけついだ ちからが';
+    const ok = await dialog(`${lost}\nぜんぶ きえて\nしょきの ステータスに\nもどります。\n\nもとには もどせません！\nほんとうに はじめから？`,
+      { danger: true, yes: 'けして はじめる', no: 'やめる' });
+    if (!ok) return;
+  }
+  legacy = [0, 0, 0, 0, 0, 0]; saveLegacy();
+  G = newGame(); saveGame(); resume();
+};
+let verTaps = 0, verTimer = null;
+$('#verTxt').addEventListener('pointerdown', (ev) => {
+  ev.stopPropagation(); verTaps++; clearTimeout(verTimer); verTimer = setTimeout(() => (verTaps = 0), 1500);
+  if (verTaps >= 7) { verTaps = 0; DEV = !DEV; store.set('slotyusha.dev.v1', DEV); document.body.classList.toggle('dev', DEV);
+    if (!DEV) cfg = SY.clone(SY.DEFAULT_CFG); else cfg = mergeCfg(SY.DEFAULT_CFG, store.get(KEY.cfg)); se('click'); banner(DEV ? 'かいはつモード ON' : 'かいはつモード OFF', 900); }
+});
+$('#btnCont').onclick = () => { se('click'); if (G) resume(); };
+$('#btnSndT').onclick = () => { toggleSound(); se('click'); };
+$('#btnAdjT').onclick = () => { se('click'); openAdjust(); };
+
+function resume() {
+  busy = false;
+  if (!G) return enterTitle();
+  ({ grow: enterGrow, battle: enterBattle, cz: enterCZ, rebirth: enterRebirth, ending: enterEnding }[G.phase] || enterGrow)();
+}
+
+// ---------- 中断メニュー ----------
+$$('[data-menu]').forEach((b) => (b.onclick = () => {
+  if (busy) return; se('click');
+  const p = SY.battleStats(G.stats, G.treasures);
+  const trn = SY.TREASURES.filter((t) => G.treasures.includes(t.id)).map((t) => t.name).join('、') || 'なし';
+  $('#menuStat').innerHTML = `じんせい ${G.life}かいめ　${SY.JOBS[G.job].name}${G.genius ? ' <span class="gold">天才</span>' : ''}<br>` +
+    SY.STAT_NAMES.map((n, i) => `${n} ${G.stats[i]}`).join('　') +
+    `<br>たからもの：${trn}<br><span style="color:#aaa">（バトルでは たからものの こうかが くわわります。いのち ${p.hp}）</span>`;
+  $('#mSnd').textContent = sndLabel();
+  $('#menu').classList.add('on');
+}));
+$('#mResume').onclick = () => { se('click'); $('#menu').classList.remove('on'); };
+$('#mSnd').onclick = () => { toggleSound(); se('click'); };
+$('#mAdj').onclick = () => { se('click'); $('#menu').classList.remove('on'); openAdjust(); };
+$('#mTitle').onclick = () => { se('click'); $('#menu').classList.remove('on'); battleKill(); saveGame(); enterTitle(); };
+
+// ================= 成長パート =================
+function buildStatRows() {
+  $('#gStats').innerHTML = SY.STAT_NAMES.map((n, i) =>
+    `<div class="srow" data-i="${i}"><span class="nm">${n}</span><span class="val">0</span><div class="reel"><div class="strip"><div>-</div></div></div></div>`).join('') +
+    '<div class="geniusbadge" id="geniusBadge">★ 天才 ★</div>';
+}
+buildStatRows();
+const rowEls = () => $$('#gStats .srow');
+function renderGrow() {
+  const st = SY.STAGES[G.stage];
+  $('#gStage').textContent = st.name; $('#gLife').textContent = `じんせい ${G.life}`;
+  $('#gBg').style.backgroundImage = `url(${A(st.bg)})`;
+  $('#gJob').innerHTML = SY.JOBS[G.job].name + (G.genius ? ' <span class="gold">天才</span>' : '');
+  $('#gStats').classList.toggle('genius', !!G.genius);
+  $('#gSpins').textContent = `のこり ${G.spinsLeft}かい`;
+  $('#gTrs').innerHTML = G.treasures.map((id) => `<img src="${A(SY.TREASURES.find((t) => t.id === id).icon)}" alt="">`).join('');
+  $('#gBg').classList.toggle('feverOn', G.fever);
+  renderRoute();
+  $('#gFever').textContent = `経験値フィーバー ${G.feverChain + 1}れんめ`;
+  rowEls().forEach((r, i) => { $('.val', r).textContent = G.stats[i]; });
+  const b = $('#spinBtn');
+  b.classList.toggle('fever', G.fever);
+  b.innerHTML = G.fever ? '<span class="rb">フィーバー</span><span style="font-size:22px">まわす</span>' : 'まわす';
+  $('#gHint').innerHTML = G.fever ? '<span class="rb">ボーナスの 回転！ （のこり回数は へらない）</span>' : 'まわして ステータスを のばそう';
+}
+// すすみぐあいゲージ：5つの区間（ステージ）＋ ボスの アイコン
+function routePos() {
+  const tot = cfg.stageSpins[G.stage] || 1, used = Math.min(tot, Math.max(0, tot - G.spinsLeft));
+  return (G.stage + used / tot) / SY.STAGES.length;
+}
+function renderRoute() {
+  const n = SY.STAGES.length, box = $('#gRouteNodes');
+  if (box.childElementCount !== n + 1) box.innerHTML = '<div class="rstart"></div>' + cfg.enemies.slice(0, n).map(() => '<img class="rnode" alt="">').join('');
+  $$('.rnode', box).forEach((im, i) => {
+    im.src = A(cfg.enemies[i].img); im.style.left = ((i + 1) / n * 100) + '%';
+    im.className = 'rnode' + (i < G.stage ? ' done' : i === G.stage ? ' next' : '') + (i > rec.seen ? ' unk' : '');
+  });
+  const p = routePos() * 100;
+  $('#gRouteFill').style.width = p + '%';
+  const hero = $('#gRouteHero'); hero.src = A(SY.JOBS[G.job].img);
+  hero.style.left = `calc(16px + (100% - 32px) * ${p / 100})`;
+}
+async function enterGrow() {
+  if (!G || G.phase !== 'grow') return resume();
+  show('grow'); AU.play(G.stage === 4 ? 'castle' : 'field');
+  renderGrow();
+  rowEls().forEach((r) => { const rl = $('.reel', r); rl.className = 'reel'; $('.strip', rl).innerHTML = '<div>-</div>'; });
+  $('#spinBtn').disabled = false;
+  if (G.stageIntro) {
+    G.stageIntro = false; saveGame();
+    busy = true; $('#spinBtn').disabled = true;
+    await banner(`ステージ ${G.stage + 1}<br><span style="font-size:30px">${SY.STAGES[G.stage].name}</span>`, 1500);
+    busy = false; $('#spinBtn').disabled = false;
+  }
+  if (!G.fever && G.spinsLeft <= 0) startEncounter();
+}
+function stripHTML() {
+  let h = ''; const arr = [];
+  for (let i = 0; i < 6; i++) { const t = SY.randInt(rng, 0, 5); arr.push(tierSpan(t, '+' + SY.randInt(rng, SY.TIERS[t].lo, SY.TIERS[t].hi))); }
+  for (const x of arr.concat(arr)) h += `<div>${x}</div>`;
+  return h;
+}
+function setReelResult(rl, t, g) {
+  rl.className = 'reel land'; $('.strip', rl).innerHTML = `<div>${tierSpan(t, '+' + g)}</div>`;
+}
+async function showCutin(t) {
+  const who = [null, null, null, { img: 'rival', nm: 'ライバル', line: 'やるな…' }, { img: 'king', nm: '王様', line: 'すごいではないか！' }, { img: 'goddess', nm: '女神', line: 'あなたに祝福を…' }][t];
+  const c = $('#cutin'); c.className = 'on t' + t;
+  $('#ciImg').src = A(who.img); $('#ciName').textContent = who.nm; $('#ciLine').textContent = '';
+  void c.offsetWidth; se('cutin', t);
+  await wait(250); await say($('#ciLine'), '「' + who.line + '」', 40);
+  await wait(1100); c.className = '';
+}
+async function playGenius(rows, after) {
+  const fr = $('#freeze'), tx = $('#frText'), sub = $('#frSub');
+  fr.className = 'on'; tx.className = 't'; tx.textContent = ''; sub.className = 'sub'; sub.textContent = '';
+  se('rumble'); await sleep(1300);
+  fr.className = 'on goldbg'; tx.className = 't gold show'; tx.textContent = '天才'; se('genius');
+  await sleep(700); sub.textContent = `かくせい！ ぜんステータス +${cfg.geniusBonus}`; sub.className = 'sub show';
+  await sleep(1600);
+  fr.className = ''; tx.textContent = '復活'; sub.textContent = '';
+  flashWhite(250);
+  const sw = $('#gStats'); sw.classList.add('genius'); const b = $('#geniusBadge'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  await wait(200);
+  rows.forEach((r) => { const rl = $('.reel', r); rl.className = 'reel land'; $('.strip', rl).innerHTML = `<div class="gold">+${cfg.geniusBonus}</div>`; });
+  se('gain', 4);
+  rows.forEach((r, i) => { const v = $('.val', r); v.textContent = after[i]; v.classList.remove('up'); void v.offsetWidth; v.classList.add('up'); });
+  await wait(900);
+}
+async function doSpin() {
+  if (busy || !G || G.phase !== 'grow') return;
+  if (!G.fever && G.spinsLeft <= 0) return;
+  busy = true; $('#spinBtn').disabled = true; se('click');
+  // ---- 先に抽選してセーブ（リロードでやり直せないように） ----
+  const fever = G.fever;
+  // 天才覚醒（通常回転の回し始め。1人生1回）
+  const preGenius = G.stats.slice();
+  const lifeObj = { genius: !!G.genius };
+  const genius = !fever && SY.rollGenius(cfg, rng, lifeObj);
+  if (genius) { SY.applyGenius(cfg, G.stats, lifeObj); G.genius = true; }
+  const res = SY.rollSpin(cfg, rng, fever);
+  const disp = { tiers: res.tiers.slice(), gains: res.gains.slice() };
+  const before = G.stats.slice();
+  SY.applySpin(cfg, G.stats, res);
+  let feverStart = false, feverCont = false;
+  if (fever) { feverCont = rng() * 100 < cfg.feverCont; G.fever = feverCont; G.feverChain = feverCont ? G.feverChain + 1 : 0; }
+  else { G.spinsLeft--; feverStart = rng() * 100 < cfg.feverRate; G.fever = feverStart; G.feverChain = 0; }
+  saveGame();
+
+  // ---- 演出 ----
+  const rows = rowEls();
+  if (genius) { rows.forEach((r, i) => { $('.val', r).textContent = preGenius[i]; }); await playGenius(rows, before); }
+  rows.forEach((r, i) => { $('.val', r).textContent = before[i]; });
+  $('#gSpins').textContent = `のこり ${G.spinsLeft}かい`;
+  renderRoute();
+  const maxT = Math.max(...disp.tiers);
+  if (res.rainbow) {
+    se('rainbow'); flashWhite(400);
+    await banner('<span class="rb" style="font-size:44px">虹確定！！</span><br><span style="font-size:18px">ぜんステータス +' + cfg.rainbowBoost + '%</span>', 1800);
+  }
+  if (!fever && maxT >= 3) await showCutin(maxT);
+  rows.forEach((r) => { const rl = $('.reel', r); rl.className = 'reel spin'; $('.strip', rl).innerHTML = stripHTML(); });
+  const tickT = setInterval(() => se('tick'), 70);
+  const normal = [], hot = [];
+  disp.tiers.forEach((t, i) => (t >= 3 ? hot : normal).push(i));
+  await wait(650);
+  for (const i of normal) { setReelResult($('.reel', rows[i]), disp.tiers[i], disp.gains[i]); se('stop'); await wait(110); }
+  if (hot.length) {
+    hot.forEach((i) => { $('.reel', rows[i]).className = `reel spin slow hot hot${disp.tiers[i]}`; });
+    for (const i of hot.sort((a, b) => disp.tiers[a] - disp.tiers[b])) {
+      await wait(700);
+      const rl = $('.reel', rows[i]); setReelResult(rl, disp.tiers[i], disp.gains[i]);
+      rl.classList.add('flash'); se('bigstop'); se('gain', disp.tiers[i]);
+    }
+  }
+  clearInterval(tickT);
+  // ロングフリーズ → 復活
+  if (res.freeze >= 0) {
+    await wait(400);
+    const fr = $('#freeze'), tx = $('#frText');
+    fr.className = 'on'; tx.className = 't rb'; tx.textContent = '復活'; $('#frSub').className = 'sub'; $('#frSub').textContent = ''; se('rumble');
+    await sleep(1800);
+    tx.className = 't rb show'; se('revive');
+    await sleep(1300);
+    fr.classList.remove('on');
+    const rl = $('.reel', rows[res.freeze]);
+    rl.className = 'reel spin slow hot hot5'; $('.strip', rl).innerHTML = stripHTML();
+    await wait(900);
+    setReelResult(rl, 5, res.gains[res.freeze]); rl.classList.add('flash'); se('bigstop'); se('gain', 5);
+  }
+  await wait(250);
+  se('gain', Math.max(...res.tiers));
+  rows.forEach((r, i) => { const v = $('.val', r); v.textContent = G.stats[i]; v.classList.remove('up'); void v.offsetWidth; v.classList.add('up'); });
+  await wait(500);
+  // フィーバー
+  if (feverStart) { se('fever'); await banner('<span class="rb" style="font-size:38px;line-height:1.15">経験値<br>フィーバー！</span><br><span style="font-size:16px">緑以上が かくてい！</span>', 1600); }
+  else if (fever && feverCont) { se('fever'); await banner(`<span class="rb">フィーバー けいぞく！</span>`, 900); }
+  else if (fever && !feverCont) await banner('フィーバー しゅうりょう', 900);
+  renderGrow();
+  rec.maxStage = Math.max(rec.maxStage, G.stage); saveRec();
+  busy = false; $('#spinBtn').disabled = false;
+  if (!G.fever && G.spinsLeft <= 0) startEncounter();
+}
+$('#spinBtn').onclick = doSpin;
+$('#gStats').addEventListener('pointerdown', skip);
+
+async function startEncounter() {
+  busy = true; $('#spinBtn').disabled = true;
+  await wait(300);
+  const e = cfg.enemies[G.stage];
+  se('encounter'); flashWhite(150); await sleep(180); flashWhite(150);
+  await banner(`${e.name}が あらわれた！`, 1300);
+  G.phase = 'battle'; G.battle = null; saveGame();
+  if (G.stage > rec.seen) { rec.seen = G.stage; saveRec(); }
+  busy = false; enterBattle();
+}
+
+// ================= バトル =================
+const SYM_H = 50;
+let BS = null; // 進行中のバトル
+function battleKill() { if (BS) { BS.alive = false; BS.reels.forEach((r) => (r.alive = false)); BS = null; } skip(); }
+class Reel {
+  constructor(el, syms) {
+    this.el = el; this.syms = syms; this.p = Math.random() * 8; this.state = 'spin'; this.alive = true;
+    const strip = document.createElement('div'); strip.className = 'strip';
+    let h = '';
+    for (let c = 0; c < 3; c++) for (const id of syms) {
+      const s = SY.SYMBOLS[id]; const tilt = s.kind === 'atk' ? ' class="tilt"' : '';
+      h += `<div class="sym"><img${tilt} src="${A(s.icon)}" alt=""></div>`;
+    }
+    strip.innerHTML = h; el.appendChild(strip); this.strip = strip;
+    const line = document.createElement('div'); line.className = 'line'; el.appendChild(line);
+    this.last = performance.now(); this.draw(); requestAnimationFrame((t) => this.tick(t));
+  }
+  draw() { const m = ((this.p % 8) + 8) % 8; this.strip.style.transform = `translateY(${SYM_H - (8 + m) * SYM_H}px)`; }
+  tick(t) {
+    if (!this.alive) return;
+    const dt = Math.min(50, t - this.last) / 1000; this.last = t;
+    if (this.state === 'spin') this.p -= 15 * dt; // 上から下へ流れる
+    else if (this.state === 'stopping') {
+      const k = Math.min(1, (t - this.t0) / this.dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      this.p = this.p0 + (this.pt - this.p0) * e + (k < 1 ? 0 : 0);
+      if (k >= 1) { this.p = this.pt; this.state = 'stopped'; this.el.classList.add('stopped'); se('stop'); this.res && this.res(); }
+    }
+    this.draw(); requestAnimationFrame((tt) => this.tick(tt));
+  }
+  start() { this.state = 'spin'; this.el.classList.remove('stopped', 'triple'); }
+  stop(j) {
+    return new Promise((res) => {
+      if (this.state !== 'spin') return res();
+      const m = ((this.p % 8) + 8) % 8;
+      let d = (m - j + 8) % 8; if (d < 1.5) d += 8;
+      this.p0 = this.p; this.pt = this.p - d; this.t0 = performance.now(); this.dur = 170 + d * 16;
+      this.state = 'stopping'; this.res = res; this.result = this.syms[j];
+    });
+  }
+}
+function setBars() {
+  const e = BS.e, p = BS.p;
+  const v = BS.v;
+  $('#bEBar').style.width = (100 * v.ehp / e.hp) + '%';
+  $('#bPBar').style.width = (100 * v.php / p.hp) + '%';
+  $('#bPBarW').classList.toggle('low', v.php / p.hp < 0.3);
+  $('#bPNum').textContent = `${v.php}/${p.hp}`;
+}
+function popNum(text, cls, onEnemy) {
+  const d = document.createElement('div'); d.className = 'dmgpop ' + (cls || ''); d.textContent = text;
+  const f = $('#bField');
+  if (onEnemy) { d.style.left = (130 + Math.random() * 60) + 'px'; d.style.top = (90 + Math.random() * 40) + 'px'; f.appendChild(d); }
+  else { d.style.left = '200px'; d.style.top = '290px'; app.appendChild(d); }
+  setTimeout(() => d.remove(), 1000);
+}
+function shakeScreen() { const s = $('#battle'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake');
+  const r = $('#redflash'); r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); }
+const ESIZE = [170, 200, 230, 240, 250];
+function setStopsEnabled(on) { $$('.stopbtn').forEach((b, i) => (b.disabled = !on || !BS || BS.reels[i].state !== 'spin')); }
+function updateAutoBtn() { const b = $('#autoBtn'); b.textContent = 'オート：' + (opt.auto ? 'ON' : 'OFF'); b.classList.toggle('on', opt.auto); }
+$('#autoBtn').onclick = () => { opt.auto = !opt.auto; saveOpt(); updateAutoBtn(); se('click'); if (opt.auto && BS && BS.waiting) autoStop(BS); };
+$$('.stopbtn').forEach((b) => (b.onclick = () => { const i = +b.dataset.stop; if (BS && BS.waiting) stopReel(BS, i); }));
+function stopReel(bs, i) {
+  const r = bs.reels[i]; if (r.state !== 'spin') return;
+  const j = Math.floor(rng() * 8);
+  $$('.stopbtn')[i].disabled = true;
+  r.stop(j).then(() => { if (bs.alive && bs.reels.every((x) => x.state === 'stopped')) bs.allStopped && bs.allStopped(); });
+}
+async function autoStop(bs) {
+  for (let i = 0; i < 3; i++) {
+    await sleep(i === 0 ? 280 : 200);
+    if (!bs.alive || !bs.waiting || !opt.auto) return;
+    stopReel(bs, i);
+  }
+}
+$('#bMsg').addEventListener('pointerdown', skip);
+$('#bField').addEventListener('pointerdown', skip);
+
+function setRageUI(on) {
+  $('#bField').classList.toggle('rage', !!on);
+  $('#bEName').innerHTML = on ? '魔王 <span class="ragetag">本気</span>' : (BS ? BS.e.name : $('#bEName').textContent);
+}
+function purpleFlash() { const r = $('#purpleflash'); r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); }
+function buildFlames(box, n, maxH) {
+  let h = '';
+  for (let i = 0; i < n; i++) {
+    const w = 40 + Math.random() * 50, ht = maxH * (0.5 + Math.random() * 0.5), left = (i / (n - 1)) * 100;
+    h += `<i style="left:calc(${left}% - ${w / 2}px);width:${w}px;height:${ht}px;animation-delay:${(-Math.random()).toFixed(2)}s;animation-duration:${(0.5 + Math.random() * 0.4).toFixed(2)}s"></i>`;
+  }
+  box.innerHTML = h;
+}
+// 魔王の本気：カットイン（紫・炎・赤テロップ）→ 紫フラッシュと揺れの中で立ち絵を差し替え → 数値と行動の追加
+async function playRage(bs) {
+  const M = $('#bMsg');
+  AU.play(null); se('rage');
+  const rc = $('#ragecut');
+  buildFlames($('.flames', rc), 11, 260); buildFlames($('.flames2', rc), 7, 200);
+  $('#rcTelop').textContent = '';
+  rc.className = 'on';
+  await sleep(700);
+  await say($('#rcTelop'), 'ここからは本気で行かせてもらうぞ…', 70);
+  await sleep(1100);
+  rc.className = 'on out'; await sleep(280); rc.className = '';
+  // 紫フラッシュと揺れの中で姿が変わる
+  const sc = $('#battle'), en = $('#bEnemy');
+  for (let k = 0; k < 3; k++) {
+    purpleFlash(); sc.classList.remove('bigshake'); void sc.offsetWidth; sc.classList.add('bigshake'); se('thunder');
+    if (k === 1) { en.src = A(bs.e.img + '_true'); setRageUI(true); bs.v.rage = true; }
+    await sleep(380);
+  }
+  AU.play('boss2');
+  await say(M, '魔王が 本気を 出した！', 14);
+  await wait(250);
+  await say(M, `\nこうげき ×${cfg.rageAtk}！ 『魔王の一撃』を はなつように なった！`, 12, true);
+  await wait(900);
+}
+async function enterBattle() {
+  battleKill();
+  show('battle');
+  const e = SY.clone(cfg.enemies[G.stage]);
+  AU.play(G.stage === 4 ? 'boss' : 'battle');
+  const p = SY.battleStats(G.stats, G.treasures);
+  if (!G.battle) G.battle = { php: p.hp, ehp: e.hp, turn: 1, rage: false };
+  G.battle.php = Math.min(G.battle.php, p.hp); saveGame();
+  const bs = BS = { alive: true, e, p, st: { php: G.battle.php, ehp: G.battle.ehp, turn: G.battle.turn - 1, rage: !!G.battle.rage },
+    v: { php: G.battle.php, ehp: G.battle.ehp }, reels: [], waiting: false };
+  $('#bStage').textContent = SY.STAGES[G.stage].name;
+  $('#bBg').style.backgroundImage = `url(${A(SY.STAGES[G.stage].bg)})`;
+  const en = $('#bEnemy'); en.className = 'enemy'; en.src = A(bs.st.rage ? e.img + '_true' : e.img); en.style.width = en.style.height = ESIZE[G.stage] + 'px';
+  $('#bEName').textContent = e.name;
+  setRageUI(bs.st.rage);
+  if (bs.st.rage) AU.play('boss2');
+  $('#bPImg').src = A(SY.JOBS[G.job].img); $('#bPName').innerHTML = SY.JOBS[G.job].name + (G.genius ? '<span class="gold">★</span>' : '');
+  updateAutoBtn(); setBars();
+  const box = $('#bReels'); box.innerHTML = '';
+  const strips = SY.makeReels(G.job, rng);
+  for (let i = 0; i < 3; i++) { const el = document.createElement('div'); el.className = 'breel'; box.appendChild(el); bs.reels.push(new Reel(el, strips[i])); }
+  setStopsEnabled(false);
+  $('.txt', $('#bMsg')).textContent = '';
+  if (G.battle.turn === 1) await say($('#bMsg'), `${e.name}が あらわれた！`);
+  battleLoop(bs);
+}
+async function battleLoop(bs) {
+  const e = bs.e, p = bs.p, job = G.job;
+  const name = SY.JOBS[job].name;
+  while (bs.alive) {
+    $('#bTurn').textContent = `ターン ${G.battle.turn}`;
+    bs.reels.forEach((r) => r.start());
+    $('.txt', $('#bMsg')).textContent = 'リールを とめて こうどうを きめよう！';
+    if (!bs.alive) return;
+    bs.waiting = true; setStopsEnabled(true);
+    await new Promise((res) => { bs.allStopped = res; if (opt.auto) autoStop(bs); });
+    if (!bs.alive) return;
+    bs.waiting = false; setStopsEnabled(false); busy = true;
+    const syms = bs.reels.map((r) => r.result);
+    const special = rng() * 100 < cfg.specialRate;
+    const ev = SY.resolveTurn(cfg, p, job, e, bs.st, syms, rng, special);
+    // 先に保存
+    const end = ev[ev.length - 1].t;
+    G.battle.php = bs.st.php; G.battle.ehp = bs.st.ehp; G.battle.turn++; G.battle.rage = bs.st.rage;
+    let drop = null, czIn = false;
+    if (end === 'win') {
+      const tr = SY.TREASURES[G.stage];
+      if (!G.treasures.includes(tr.id) && rng() < SY.dropChance(cfg, e, p.luk)) { drop = tr; G.treasures.push(tr.id); }
+      if (G.stage === 4) { addLegacy(); G.phase = 'ending'; rec.clears++; rec.bestLives = rec.bestLives ? Math.min(rec.bestLives, G.life) : G.life; rec.maxStage = 5; saveRec(); }
+      else if (SY.JOBS[job].next && rng() * 100 < cfg.czRate) { czIn = true; G.phase = 'cz'; G.cz = null; }
+      else advanceStage();
+      G.battle = null;
+    } else if (end === 'lose') { addLegacy(); G.phase = 'rebirth'; G.battle = null; }
+    saveGame();
+    await wait(100);
+    for (const x of ev) {
+      if (!bs.alive) return;
+      await playEvent(bs, x, name);
+    }
+    busy = false;
+    if (end === 'win') return afterWin(bs, drop, czIn);
+    if (end === 'lose') return afterLose(bs);
+  }
+}
+async function playEvent(bs, x, name) {
+  const M = $('#bMsg'), e = bs.e;
+  const S = (id) => SY.SYMBOLS[id];
+  switch (x.t) {
+    case 'triple':
+      bs.reels.forEach((r) => r.el.classList.add('triple')); se('triple');
+      await say(M, `3つ そろった！\nこうかが ${cfg.tripleMult}ばいに なる！`, 10); await wait(400); break;
+    case 'preguard': await say(M, `${name}は すばやく みがまえた！`, 10); await wait(250); break;
+    case 'special': {
+      AU.play(null);
+      const fr = $('#freeze'), tx = $('#frText');
+      tx.className = 't'; tx.innerHTML = ''; fr.classList.add('on'); se('rumble');
+      await sleep(800);
+      tx.className = 't gold show'; tx.innerHTML = '必殺の<br>一撃'; se('special');
+      await sleep(1100);
+      fr.classList.remove('on'); tx.textContent = '復活';
+      flashWhite(200); se('thunder'); se('crit');
+      const sc = $('#battle'); sc.classList.remove('bigshake'); void sc.offsetWidth; sc.classList.add('bigshake');
+      const en = $('#bEnemy'); en.classList.remove('hit'); void en.offsetWidth; en.classList.add('hit');
+      await say(M, `必殺の一撃！\n${e.name}に ${x.dmg}の ダメージ！`, 10);
+      popNum(x.dmg, 'crit', true); bs.v.ehp = x.ehp; setBars();
+      AU.play(bs.st.rage && bs.v.rage ? 'boss2' : G.stage === 4 ? 'boss' : 'battle');
+      await wait(550); break;
+    }
+    case 'patk': {
+      const s = S(x.sym);
+      await say(M, `${name}の ${s.name}！`, 10);
+      await wait(90);
+      se(x.sym === 'fire' ? 'fire' : x.sym === 'thunder' ? 'thunder' : x.crit ? 'crit' : 'slash');
+      const en = $('#bEnemy'); en.classList.remove('hit'); void en.offsetWidth; en.classList.add('hit');
+      await say(M, `\n${x.crit ? 'かいしんの いちげき！ ' : ''}${e.name}に ${x.dmg}の ダメージ！`, 10, true);
+      popNum(x.dmg, x.crit ? 'crit' : '', true); bs.v.ehp = x.ehp; setBars();
+      await wait(380); break;
+    }
+    case 'guard': se('guard'); await say(M, `${S(x.sym).name}！\nまもりが ${x.add} あがった！`, 10); await wait(320); break;
+    case 'heal': se('heal');
+      await say(M, `${S(x.sym).name}！\nいのちが ${x.amt} かいふくした！`, 10);
+      popNum('+' + x.amt, 'heal', false); bs.v.php = x.php; setBars(); await wait(350); break;
+    case 'miss': se('miss'); await say(M, 'ミス！\nこうどうに しっぱいした…', 10); await wait(300); break;
+    case 'rage': await playRage(bs); break;
+    case 'eatk':
+      if (x.smash) {
+        await say(M, `${e.name}の 魔王の一撃！`, 10);
+        purpleFlash(); se('thunder'); se('hurt');
+        const sc = $('#battle'); sc.classList.remove('bigshake'); void sc.offsetWidth; sc.classList.add('bigshake');
+        await wait(150);
+      } else {
+        await say(M, `${e.name}の こうげき！`, 10);
+        await wait(90);
+        se('hurt'); shakeScreen();
+      }
+      await say(M, `\n${name}は ${x.dmg}の ダメージを うけた！${x.guarded ? '（ぼうぎょ）' : ''}`, 10, true);
+      popNum(x.dmg, '', false); bs.v.php = x.php; setBars();
+      await wait(380); break;
+    case 'win': {
+      const en = $('#bEnemy'); en.classList.add('die'); AU.play(null); se('win');
+      await say(M, `${e.name}を たおした！`); await waitTap($('.more', M)); break;
+    }
+    case 'lose': AU.play(null); se('lose'); await say(M, `${name}は ちからつきた……`); await waitTap($('.more', M)); break;
+  }
+}
+async function afterWin(bs, drop, czIn) {
+  const M = $('#bMsg');
+  if (drop) { se('item'); await say(M, `${bs.e.name}は たからものを おとした！\n${drop.name}を てにいれた！（${drop.desc}）`); await waitTap($('.more', M)); }
+  battleKill();
+  if (G.phase === 'ending') return enterEnding();
+  if (czIn) return enterCZ();
+  enterGrow();
+}
+async function afterLose() { battleKill(); const b = $('#blackout'); b.style.opacity = 1; await sleep(1000); enterRebirth(); b.style.opacity = 0; }
+function advanceStage() {
+  G.stage++; G.spinsLeft = cfg.stageSpins[G.stage]; G.phase = 'grow'; G.fever = false; G.feverChain = 0; G.stageIntro = true; G.battle = null;
+}
+
+// ================= 転職チャンス =================
+async function enterCZ() {
+  show('cz'); AU.play('cz');
+  const job = SY.JOBS[G.job], nxt = SY.JOBS[job.next];
+  const btn = $('#czBtn');
+  btn.onclick = null; btn.disabled = true; // 前回の処理が残らないように
+  $('#czImg').src = A(job.img); $('#czP').className = 'pwrap'; $('#czP').style.visibility = '';
+  $('#czJob').textContent = `${job.name} → ？？？`; $('#czBig').style.display = 'none';
+  $('#czSub').textContent = `せいこうりつ ${cfg.czSuccess}%`;
+  btn.textContent = 'ちょうせん！';
+  await say($('#czMsg'), 'あたらしい ちからに めざめる チャンス！\nボタンを おして ちょうせんしよう！');
+  if (G.phase !== 'cz') return;
+  btn.disabled = false;
+  btn.onclick = async () => {
+    btn.onclick = null; btn.disabled = true; se('click');
+    if (G.phase !== 'cz') return;
+    // 先に抽選して保存（失敗しても czRevive% で復活）
+    const ok = rng() * 100 < cfg.czSuccess;
+    const revive = !ok && rng() * 100 < cfg.czRevive;
+    const from = G.job;
+    if (ok || revive) G.job = job.next;
+    advanceStage(); saveGame();
+    AU.play(null); se('charge');
+    const pw = $('#czP'); pw.classList.add('flash');
+    await sleep(1200); pw.classList.add('fast'); await sleep(900);
+    pw.className = 'pwrap';
+    const rankUp = async (text) => {
+      flashWhite(500); await sleep(200);
+      $('#czP').style.visibility = '';
+      $('#czImg').src = A(nxt.img); se('rankup');
+      const b = $('#czBig'); b.style.display = 'block'; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+      $('#czJob').innerHTML = `${SY.JOBS[from].name} → <span class="c4">${nxt.name}</span>`;
+      await say($('#czMsg'), text);
+    };
+    if (ok) await rankUp(`${nxt.name}に てんしょくした！\nバトルの リールが かわった！`);
+    else {
+      const bo = $('#blackout'); bo.style.opacity = 1; se('fail'); await sleep(1100);
+      $('#czP').style.visibility = 'hidden'; $('#czJob').textContent = '';
+      bo.style.opacity = 0;
+      await say($('#czMsg'), 'てんしょく ならず……');
+      if (revive) {
+        await sleep(900);
+        const fr = $('#freeze'), tx = $('#frText');
+        tx.className = 't rb'; tx.textContent = '復活'; fr.classList.add('on'); se('rumble');
+        await sleep(1500);
+        tx.className = 't rb show'; se('revive');
+        await sleep(1300);
+        fr.classList.remove('on');
+        await rankUp(`めがみの ちからで ふっかつ！\n${nxt.name}に てんしょくした！`);
+      }
+    }
+    btn.textContent = (ok || revive) ? 'つぎへ' : 'もどる'; btn.disabled = false;
+    btn.onclick = () => { btn.onclick = null; btn.disabled = true; se('click'); enterGrow(); };
+  };
+}
+
+// ================= 転生 =================
+async function enterRebirth() {
+  show('rebirth'); AU.play('rebirth');
+  if (!G.legacyDone) addLegacy();
+  const next = startStats(), bonus = lifeBonus();
+  $('#rbInh').innerHTML = '<div style="color:#ffd23a;margin-bottom:4px">つぎの じんせいの はじめの ちから</div>' +
+    SY.STAT_NAMES.map((n, i) => `<div class="r"><span>${n}</span><span>${next[i]} <span class="c2">(こんかい +${bonus[i]})</span></span></div>`).join('') +
+    `<div class="tr">ひきつぐ たからもの：${G.treasures.length ? G.treasures.map((id) => { const t = SY.TREASURES.find((x) => x.id === id); return `<img src="${A(t.icon)}" alt="${t.name}">`; }).join('') : 'なし'}</div>`;
+  $('#rbYes').disabled = $('#rbNo').disabled = true;
+  await say($('#rbMsg'), `${SY.JOBS[G.job].name}よ、たびは おわりました。\nきたえた ちからの いちぶは\nずっと あなたに のこります。`, 30);
+  $('#rbYes').disabled = $('#rbNo').disabled = false;
+}
+function startNextLife() {
+  const next = startStats();
+  Object.assign(G, { life: G.life + 1, init: next, stats: next.slice(), legacyDone: false, genius: false, job: 'adv', stage: 0, spinsLeft: cfg.stageSpins[0],
+    fever: false, feverChain: 0, phase: 'grow', battle: null, stageIntro: true });
+  saveGame();
+}
+$('#rbYes').onclick = async () => {
+  if (!G || G.phase !== 'rebirth') return;
+  se('click');
+  startNextLife(); flashWhite(600); await sleep(300);
+  enterGrow();
+};
+$('#rbNo').onclick = () => { se('click'); saveGame(); enterTitle(); };
+
+// ================= エンディング =================
+function enterEnding() {
+  show('ending'); AU.play('ending');
+  $('#edImg').src = A(SY.JOBS[G.job].img);
+  const grid = (f) => '<div class="g3">' + SY.STAT_NAMES.map((n, i) => `<span>${n}</span><b>${f(i)}</b>`).join('') + '</div>';
+  const trs = SY.TREASURES.filter((t) => G.treasures.includes(t.id));
+  setShare();
+  $('#edMsg').innerHTML = `<div class="hd">じんせい ${G.life}かいめで クリア！</div>` +
+    `<div class="lb">${SY.JOBS[G.job].name}${G.genius ? ' <span class="gold">天才</span>' : ''} の ステータス</div>` + grid((i) => G.stats[i]) +
+    `<div class="lb">うけついだ ちから（つぎも のこる）</div>` + grid((i) => '+' + legacy[i]) +
+    `<div class="lb">たからもの</div><div class="trs">${trs.length ? trs.map((t) => `<img src="${A(t.icon)}" alt="${t.name}">`).join('') : 'なし'}</div>`;
+}
+// クリア後も つづきから あそべる（つぎの じんせいへ）
+// Xに きろくを ポスト
+function shareUrl() {
+  const m = document.querySelector('meta[property="og:url"]');
+  return (m && m.content) || (location.origin + location.pathname);
+}
+function setShare() {
+  const best = rec.bestLives && rec.bestLives < G.life ? `（さいこうきろくは ${rec.bestLives}かいめ）` : '';
+  const text = `『スロット勇者』で じんせい${G.life}かいめに 魔王を たおした！${G.genius ? '【天才】' : ''}${best}\nあなたは何回目の人生で魔王を倒せる？\n#スロット勇者`;
+  $('#edShare').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(shareUrl());
+}
+$('#edShare').addEventListener('click', () => se('click'));
+$('#edNext').onclick = async () => { se('click'); if (G && G.phase === 'ending') startNextLife(); flashWhite(500); await sleep(250); enterGrow(); };
+$('#edBtn').onclick = () => { se('click'); if (G && G.phase === 'ending') startNextLife(); enterTitle(); };
+
+// ================= 調整 =================
+let T = null; // 編集中のコピー
+let adjTab = 'me';
+const getP = (o, path) => String(path).split('.').reduce((a, k) => a[k], o);
+const setP = (o, path, v) => { const ks = path.split('.'); const last = ks.pop(); ks.reduce((a, k) => a[k], o)[last] = v; };
+function openAdjust() {
+  T = { cfg: SY.clone(cfg), g: G ? SY.clone(G) : null, legacy: legacy.slice() };
+  $('#adjust').classList.add('on'); renderAdj();
+}
+function num(label, src, path, step = 1) {
+  return `<div class="f"><label>${label}</label><input type="number" inputmode="decimal" step="${step}" data-src="${src}" data-path="${path}" value="${getP(T[src], path)}"></div>`;
+}
+function renderAdj() {
+  $$('#adjust .tabs .toggle').forEach((b) => b.classList.toggle('on', b.dataset.tab === adjTab));
+  let h = '';
+  if (adjTab === 'me') {
+    if (T.g) {
+      h += '<h3>いまの じんせい</h3><div class="note">ほぞんすると、バトル中なら バトルを さいしょから やりなおします。</div><div class="grid6">';
+      SY.STAT_NAMES.forEach((n, i) => (h += num(n, 'g', 'stats.' + i)));
+      h += '</div>';
+      h += `<div class="f"><label>しょくぎょう</label><select data-src="g" data-path="job" data-str="1">${Object.entries(SY.JOBS).map(([k, j]) => `<option value="${k}"${T.g.job === k ? ' selected' : ''}>${j.name}</option>`).join('')}</select></div>`;
+      h += `<div class="f"><label>ステージ</label><select data-src="g" data-path="stage">${SY.STAGES.map((s, i) => `<option value="${i}"${T.g.stage === i ? ' selected' : ''}>${i + 1} ${s.name}</option>`).join('')}</select></div>`;
+      h += num('のこり回転', 'g', 'spinsLeft') + num('じんせい（回目）', 'g', 'life');
+      h += '<h3>もっている たからもの</h3>' + SY.TREASURES.map((t) => `<label class="chk"><input type="checkbox" data-tr="${t.id}"${T.g.treasures.includes(t.id) ? ' checked' : ''}>${t.name}（${t.desc}）</label>`).join('');
+    } else h += '<div class="note" style="margin-top:10px">ゲームを はじめると、いまの ステータスも ちょうせい できます。</div>';
+    h += '<h3>うけついだ ちから（はじめからで きえる）</h3><div class="note">じんせいが おわるたびに「のびた分 × ひきつぎりつ」が たされます。「はじめから」を えらぶと ぜんぶ きえて しょきちに もどります。</div><div class="grid6">';
+    SY.STAT_NAMES.forEach((n, i) => (h += num(n, 'legacy', String(i))));
+    h += '</div>';
+    h += '<h3>きほんの はじめの ステータス</h3><div class="note">あたらしい じんせいは「きほん ＋ うけついだ ちから」で はじまります。</div><div class="grid6">';
+    SY.STAT_NAMES.forEach((n, i) => (h += num(n, 'cfg', 'initStats.' + i)));
+    h += '</div>' + num('ひきつぎ りつ（のびた分 ×）', 'cfg', 'inheritRate', 0.01);
+    h += '<h3>セーブコード</h3><div class="note">ブラウザの データが きえたときの そなえに、コードを コピーして とっておけます。</div>' +
+      '<textarea id="codeBox" placeholder="ここに コードを はりつけて よみこみ"></textarea>' +
+      '<div class="row2" style="margin-top:6px"><button class="btn" id="codeOut" style="font-size:14px">コードを かきだす</button><button class="btn" id="codeIn" style="font-size:14px">コードを よみこむ</button></div>';
+  } else if (adjTab === 'enemy') {
+    h += '<div class="note">ダメージ ＝ いりょく × 100 ÷ (100 ＋ まもり)</div>';
+    T.cfg.enemies.forEach((e, i) => {
+      h += `<h3>${i + 1}. ${e.name}</h3><div class="grid6">` + num('いのち', 'cfg', `enemies.${i}.hp`) + num('こうげき', 'cfg', `enemies.${i}.atk`) +
+        num('まもり', 'cfg', `enemies.${i}.def`) + num('はやさ', 'cfg', `enemies.${i}.spd`) + '</div>' + num('たからもの きほん%', 'cfg', `enemies.${i}.drop`, 0.01);
+    });
+  } else if (adjTab === 'slot') {
+    h += '<h3>通常回転の 色の かくりつ（%）</h3><div class="note">合計が 100 でなくても、わりあいで 抽選します。</div>';
+    SY.TIERS.forEach((t, i) => (h += num(`${t.name}（+${t.lo}〜${t.hi}）`, 'cfg', 'tierW.' + i, 0.1)));
+    h += '<h3>ステージの 回転数</h3>';
+    SY.STAGES.forEach((s, i) => (h += num(s.name, 'cfg', 'stageSpins.' + i)));
+    h += '<h3>経験値フィーバー</h3>' + num('とつにゅう %', 'cfg', 'feverRate', 0.1) + num('けいぞく %', 'cfg', 'feverCont', 0.1) + '<div class="grid6">';
+    SY.TIERS.forEach((t, i) => (h += num(`中の ${t.name}`, 'cfg', 'feverW.' + i, 0.1)));
+    h += '</div><h3>とくべつな 演出</h3>' + num('ロングフリーズ %', 'cfg', 'freezeRate', 0.01) + num('虹確定 %', 'cfg', 'rainbowRate', 0.001) + num('虹確定の アップ %', 'cfg', 'rainbowBoost');
+    h += '<h3>転職チャンス</h3>' + num('とつにゅう %', 'cfg', 'czRate', 0.1) + num('せいこう %', 'cfg', 'czSuccess', 0.1) + num('しっぱい後の 復活 %', 'cfg', 'czRevive', 0.1);
+    h += '<h3>バトル</h3>' + num('かいしん きほん %', 'cfg', 'critBase', 0.1) + num('かいしん うん1あたり %', 'cfg', 'critPerLuck', 0.01) +
+      num('かいしん ばいりつ', 'cfg', 'critMult', 0.1) + num('3つそろい ばいりつ', 'cfg', 'tripleMult', 0.1) +
+      num('必殺の一撃 %', 'cfg', 'specialRate', 0.01) + num('必殺の一撃 ばいりつ', 'cfg', 'specialMult', 0.1);
+    h += '<h3>天才の かくせい</h3>' + num('かくせい %（つうじょう回転の はじめ）', 'cfg', 'geniusRate', 0.1) + num('ぜんステータス +', 'cfg', 'geniusBonus');
+    h += '<h3>魔王の 本気</h3>' + num('ほんきに なる ターン（けいか）', 'cfg', 'rageTurns') + num('ほんきに なる HP %以下', 'cfg', 'rageHp') +
+      num('こうげき ばいりつ', 'cfg', 'rageAtk', 0.05) + num('魔王の一撃 %', 'cfg', 'rageSmashRate') + num('魔王の一撃 ばいりつ', 'cfg', 'rageSmashMult', 0.05);
+  } else {
+    h += '<div class="note" style="margin-top:8px">いま にゅうりょく ちゅうの すうちで、1周目（ひきつぎ・たからもの なし）を シミュレーションします。</div>' +
+      '<button class="btn simbtn" id="simRate">とっぱりつを しさん（3000人）</button><div id="simOut1"></div>' +
+      '<button class="btn simbtn" id="simLives">クリアまでの じんせい（150人）</button><div id="simOut2"></div>' +
+      '<div class="note" style="margin-top:10px">もくひょう：スライム 80%／ゾンビ兵 60%／かいぶつの木 40%／クラーケン 20%／魔王 1%（そこまで たどりついた人の うち）</div>';
+  }
+  $('#adjBody').innerHTML = h;
+  $$('#adjBody [data-path]').forEach((inp) => inp.addEventListener('change', () => {
+    let v = inp.dataset.str ? inp.value : Number(inp.value);
+    if (!inp.dataset.str && !isFinite(v)) return;
+    setP(T[inp.dataset.src], inp.dataset.path, v);
+  }));
+  $$('#adjBody [data-tr]').forEach((c) => c.addEventListener('change', () => {
+    const id = c.dataset.tr; T.g.treasures = T.g.treasures.filter((x) => x !== id); if (c.checked) T.g.treasures.push(id);
+  }));
+  const co = $('#codeOut'), ci = $('#codeIn');
+  if (co) co.onclick = () => {
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify({ g: G, cfg, rec, legacy }))));
+    $('#codeBox').value = code; $('#codeBox').select();
+    try { navigator.clipboard.writeText(code); co.textContent = 'コピーしました'; } catch (e) {}
+  };
+  if (ci) ci.onclick = async () => {
+    try {
+      const d = JSON.parse(decodeURIComponent(escape(atob($('#codeBox').value.trim()))));
+      if (!(await dialog('いまの データを うわがきして\nよみこみますか？'))) return;
+      G = d.g || null; cfg = mergeCfg(SY.DEFAULT_CFG, d.cfg); rec = Object.assign(rec, d.rec || {}); if (Array.isArray(d.legacy)) { legacy = d.legacy; saveLegacy(); }
+      saveGame(); store.set(KEY.cfg, cfg); saveRec(); if (!G) store.del(KEY.save);
+      closeAdjust(true);
+    } catch (e) { ci.textContent = 'よみこめません'; }
+  };
+  const s1 = $('#simRate'), s2 = $('#simLives');
+  if (s1) s1.onclick = () => runSimRate(s1);
+  if (s2) s2.onclick = () => runSimLives(s2);
+}
+async function runSimRate(btn) {
+  btn.disabled = true; const out = $('#simOut1'); const N = 3000, C = SY.clone(T.cfg);
+  const reach = [0, 0, 0, 0, 0], win = [0, 0, 0, 0, 0];
+  for (let i = 0; i < N; i += 150) {
+    for (let k = 0; k < 150; k++) {
+      const r = SY.simLife(C, C.initStats.slice(), [], rng);
+      for (let s = 0; s <= Math.min(r.reached, 4); s++) reach[s]++;
+      for (let s = 0; s < r.reached; s++) win[s]++;
+    }
+    out.innerHTML = `<div class="note">けいさん中… ${Math.round(100 * (i + 150) / N)}%</div>`; await sleep(0);
+  }
+  out.innerHTML = '<table><tr><th>てき</th><th>とうたつ</th><th>とっぱりつ</th></tr>' +
+    C.enemies.map((e, i) => `<tr><td>${e.name}</td><td>${(100 * reach[i] / N).toFixed(1)}%</td><td>${reach[i] ? (100 * win[i] / reach[i]).toFixed(1) : '-'}%</td></tr>`).join('') +
+    `</table><div class="note">1周目で クリア：${(100 * win[4] / N).toFixed(2)}%</div>`;
+  btn.disabled = false;
+}
+async function runSimLives(btn) {
+  btn.disabled = true; const out = $('#simOut2'); const N = 150, C = SY.clone(T.cfg); const L = [];
+  for (let t = 0; t < N; t++) {
+    let init = C.initStats.slice(), tr = [], n = 0;
+    while (n < 300) { n++; const r = SY.simLife(C, init, tr, rng); tr = tr.concat(r.got); if (r.cleared) break; init = SY.inherit(C, init, r.stats); }
+    L.push(n);
+    if (t % 10 === 9) { out.innerHTML = `<div class="note">けいさん中… ${Math.round(100 * (t + 1) / N)}%</div>`; await sleep(0); }
+  }
+  L.sort((a, b) => a - b); const q = (x) => L[Math.floor(L.length * x)];
+  out.innerHTML = `<table><tr><th>はやい人</th><th>まんなか</th><th>おそい人</th></tr><tr><td>${q(0.1)}かいめ</td><td>${q(0.5)}かいめ</td><td>${q(0.9)}かいめ</td></tr></table>` +
+    '<div class="note">ひきつぎ・たからもの こみ。はやい人＝上位10%、おそい人＝下位10%</div>';
+  btn.disabled = false;
+}
+$$('#adjust .tabs .toggle').forEach((b) => (b.onclick = () => { se('click'); adjTab = b.dataset.tab; renderAdj(); }));
+function closeAdjust(reload) {
+  $('#adjust').classList.remove('on'); T = null;
+  if (reload) { const cur = $('.scr.on'); if (!cur || cur.id === 'title') enterTitle(); else { battleKill(); resume(); } }
+}
+$('#adjSave').onclick = () => {
+  se('click');
+  // 入力中の値も反映
+  $$('#adjBody [data-path]').forEach((inp) => inp.dispatchEvent(new Event('change')));
+  cfg = mergeCfg(SY.DEFAULT_CFG, T.cfg); store.set(KEY.cfg, cfg);
+  legacy = T.legacy.map((v) => Math.max(0, Math.round(Number(v) || 0))); saveLegacy();
+  let reload = false;
+  if (G && T.g) {
+    const g = T.g; g.stage = Math.max(0, Math.min(4, Number(g.stage) | 0));
+    g.stats = g.stats.map((v) => Math.max(0, Math.round(v)));
+    const stageChanged = g.stage !== G.stage || g.job !== G.job;
+    G.stats = g.stats; G.job = g.job; G.life = Math.max(1, g.life | 0); G.treasures = g.treasures;
+    G.spinsLeft = Math.max(0, g.spinsLeft | 0);
+    if (stageChanged && g.stage !== G.stage) { G.stage = g.stage; G.phase = 'grow'; G.fever = false; G.stageIntro = true; }
+    G.battle = null; if (G.phase === 'battle' && stageChanged) G.phase = 'grow';
+    saveGame(); reload = true;
+  }
+  closeAdjust(reload);
+};
+$('#adjCancel').onclick = () => { se('click'); closeAdjust(false); };
+$('#adjReset').onclick = async () => {
+  se('click');
+  if (!(await dialog('スロット・てき・はじめの ステータスを\nしょきちに もどしますか？'))) return;
+  T.cfg = SY.clone(SY.DEFAULT_CFG); renderAdj();
+};
+
+// ---------- 起動 ----------
+enterTitle();
+if (G) $('#btnCont').disabled = false;
+})();
+
+</script>
+</body></html>
